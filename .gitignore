@@ -1,0 +1,130 @@
+# =========================
+
+# Android / Gradle
+
+# =========================
+
+.gradle/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# APK / AAB
+
+*.apk
+*.aab
+*.ap_
+*.aar
+
+# Dex / ART
+
+*.dex
+
+# Generated files
+
+local.properties
+
+# Android Studio
+
+.idea/
+*.iml
+
+# User-specific IDE files
+
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+
+# IntelliJ
+
+out/
+
+# Kotlin
+
+.kotlin/
+
+# KSP / KAPT
+
+ksp/
+generated/
+build/generated/
+
+# Logs
+
+*.log
+
+# OS files
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Windows
+
+$RECYCLE.BIN/
+
+# macOS
+
+.Spotlight-V100
+.Trashes
+
+# Linux
+
+*~
+
+# Keystore files
+
+*.jks
+*.keystore
+
+# Signing configs
+
+keystore.properties
+signing.properties
+
+# Firebase / Secrets
+
+google-services.json
+secrets.properties
+apikey.properties
+.env
+
+# Profiling
+
+*.hprof
+
+# Crash dumps
+
+hs_err_pid*
+
+# NDK
+
+obj/
+
+# Temporary files
+
+*.tmp
+*.temp
+
+# VSCode
+
+.vscode/
+
+# JetBrains Fleet
+
+.fleet/
+
+# Compose Desktop (если появится)
+
+composeApp/build/
+
+# Gradle cache lock files
+
+.gradle-cache/
