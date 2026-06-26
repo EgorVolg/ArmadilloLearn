@@ -1,4 +1,4 @@
-package com.example.words.core.ui.theme
+package com.example.armadillolearn.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
