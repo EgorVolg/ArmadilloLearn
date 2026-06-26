@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.text.style.TextAlign
-import com.example.armadillolearn.core.ui.theme.Nunito
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,10 +20,13 @@ import com.example.armadillolearn.R
 import com.example.armadillolearn.core.ui.theme.Accent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import com.example.armadillolearn.core.ui.theme.mobileBody
+import com.example.armadillolearn.core.ui.theme.sheetTitle
 
-@Composable fun SplashScreen(modifier: Modifier = Modifier) {
+@Composable
+fun SplashScreen(modifier: Modifier = Modifier) {
 
-Column(
+    Column(
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -33,25 +35,22 @@ Column(
         Image(
             painter = painterResource(id = R.drawable.ic_launcher_playstore),
             contentDescription = "App logo",
-            modifier =
-                Modifier
-                    .size(132.dp)
-                    .clip(RoundedCornerShape(100.dp))
-                    .border(2.dp, Accent, RoundedCornerShape(100.dp))
+            modifier = Modifier
+                .size(132.dp)
+                .clip(RoundedCornerShape(100.dp))
+                .border(2.dp, Accent, RoundedCornerShape(100.dp))
         )
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        Text(
-            text = "Armadillo Learn",
-            style = MaterialTheme.typography.titleLarge,
-            textAlign = TextAlign.Center,
-            fontFamily = Nunito
-
-        )
+            Text(
+                text = "Armadillo Learn",
+                style = MaterialTheme.typography.sheetTitle,
+                textAlign = TextAlign.Center
+            )
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        Text(text = "Let's start together!", style = MaterialTheme.typography.bodyLarge)
+        Text(text = "Let's start together!", style = MaterialTheme.typography.mobileBody)
     }
 }

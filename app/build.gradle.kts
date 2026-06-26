@@ -5,14 +5,13 @@ plugins {
 
 android {
     namespace = "com.example.armadillolearn"
-
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.armadillolearn"
 
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
 
         versionCode = 1
         versionName = "1.0"
@@ -29,8 +28,8 @@ android {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.05.01"))
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.05.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.06.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.06.00"))
 
     // Compose
     implementation("androidx.compose.ui:ui")
@@ -42,11 +41,12 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
 
     // AndroidX
-    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.core:core-ktx:1.19.0")
+    implementation("androidx.appcompat:appcompat:1.7.1")
 
     // Lifecycle
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
 
     // Tests
     testImplementation("junit:junit:4.13.2")

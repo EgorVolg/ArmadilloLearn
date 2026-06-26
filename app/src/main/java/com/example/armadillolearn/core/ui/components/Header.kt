@@ -1,6 +1,7 @@
 package com.example.armadillolearn.core.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,30 +17,27 @@ import com.example.armadillolearn.R
 
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
-import com.example.armadillolearn.core.ui.theme.Nunito
 
 @Composable
-fun Header(cardCount: Int = 10) {
+fun Header(cardCount: Int, onThemeToggle: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(vertical = 24.dp),
+            .padding(bottom = 24.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
             Text(
                 text = "Мои слова",
-                style = MaterialTheme.typography.titleLarge,
-                fontFamily = Nunito
+                style = MaterialTheme.typography.displayMedium
             )
 
             if (cardCount > 0) {
                 Text(
                     text = "$cardCount карточек",
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontFamily = Nunito
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
 
@@ -47,7 +45,8 @@ fun Header(cardCount: Int = 10) {
 
         Image(
             painter = painterResource(R.drawable.potted_plant),
-            contentDescription = null
+            contentDescription = "Toggle theme",
+            modifier = Modifier.clickable { onThemeToggle() }
         )
     }
 }

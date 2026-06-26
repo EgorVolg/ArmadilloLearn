@@ -3,6 +3,8 @@ package com.example.armadillolearn.core.ui.theme
 import androidx.compose.ui.graphics.Color
 
 val Primary = Color(0xFF7B4A34)
+val PrimaryDark = Color(0xFF241815)
+
 val Cards = Color(0xFFA86D54)
 
 val Accent = Color(0xFFE78B61)
