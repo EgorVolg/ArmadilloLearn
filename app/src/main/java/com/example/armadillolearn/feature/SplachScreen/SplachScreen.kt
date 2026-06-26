@@ -24,7 +24,6 @@ import androidx.compose.material3.Text
 
 @Composable fun SplashScreen(modifier: Modifier = Modifier) {
 
-
 Column(
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,

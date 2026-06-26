@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
                             .padding(horizontal = 24.dp)
                     ) {
                         Header()
-                        HomeScreen(modifier = Modifier.weight(1f))
+                        HomeScreen()
                     }
                 }
             }
