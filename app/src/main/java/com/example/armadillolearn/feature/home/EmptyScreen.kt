@@ -30,9 +30,9 @@ import com.example.armadillolearn.core.ui.theme.mobileBody
 import com.example.armadillolearn.core.ui.theme.sheetTitle
 
 @Composable
-fun EmptyScreen(modifier: Modifier = Modifier) {
+fun EmptyScreen(onShowWindow: () -> Unit) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .padding(top = 22.dp, bottom = 25.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -72,7 +72,7 @@ fun EmptyScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(22.dp))
 
         AddButton(
-            onClick = {}
+            onShowWindow
         )
     }
 }

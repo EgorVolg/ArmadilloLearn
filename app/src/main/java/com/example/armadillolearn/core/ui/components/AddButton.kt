@@ -32,7 +32,6 @@ fun AddButton(
         Image(
             modifier = Modifier.size(26.dp),
             painter = painterResource(R.drawable.plus),
-
             contentDescription = "Add word button"
         )
     }

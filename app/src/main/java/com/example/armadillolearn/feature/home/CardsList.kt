@@ -20,8 +20,8 @@ import com.example.armadillolearn.core.ui.components.SearchWord
 
 
 @Composable
-fun CardsList(items: List<Word>, modifier: Modifier = Modifier) {
-    Box(modifier = modifier) {
+fun CardsList(items: List<Word>, onShowWindow: () -> Unit) {
+    Box() {
         Column {
             SearchWord()
             LazyColumn(modifier = Modifier.weight(1f)) {
@@ -30,12 +30,10 @@ fun CardsList(items: List<Word>, modifier: Modifier = Modifier) {
                 }
                 item { Spacer(modifier = Modifier.height(100.dp)) }
             }
-
-
         }
 
         AddButton(
-            onClick = {},
+            onClick = onShowWindow,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(16.dp)

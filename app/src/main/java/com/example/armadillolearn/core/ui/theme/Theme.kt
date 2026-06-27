@@ -15,11 +15,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 private val LightColorScheme = lightColorScheme(
     background = Primary,
 
-    secondary = Cactus,
-    surface = Secondary,
-    onPrimary = Text,
-    onBackground = Text,
-    onSurface = Text
+    secondary = Cactus, surface = Secondary, onPrimary = Text, onBackground = Text, onSurface = Text
 )
 
 private val DarkColorScheme = darkColorScheme(
