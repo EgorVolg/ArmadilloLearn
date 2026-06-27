@@ -2,13 +2,17 @@ package com.example.armadillolearn.core.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -32,7 +36,7 @@ import androidx.compose.material3.ButtonDefaults
 import com.example.armadillolearn.core.ui.theme.Primary
 import com.example.armadillolearn.core.ui.theme.Accent
 import com.example.armadillolearn.core.ui.theme.Cactus
-import com.example.armadillolearn.core.ui.theme.DarkGreen
+import com.example.armadillolearn.core.ui.theme.Text as TextColor 
 import com.example.armadillolearn.core.ui.theme.searchPlaceholder
 
 @Composable
@@ -44,6 +48,7 @@ fun SearchWord() {
         state.edit {
             replace(0, length, "")
         }
+
         focusManager.clearFocus()
     }
 
@@ -92,47 +97,38 @@ fun SearchWord() {
                 }
             }
         })
+
     if (state.text.isNotEmpty()) {
-
-
-        Row(modifier = Modifier.padding(vertical = 18.dp)) {
-            Button(
-                onClick = { },
+        Row(
+            modifier = Modifier.padding(top = 18.dp)
+        ) {
+            Box(
                 modifier = Modifier
-                    .height(49.dp)
-                    .border(
-                        1.dp, Accent,
-                        RoundedCornerShape(99.dp)
-                    ),
-
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Accent.copy(alpha = 0.24f),
-                )
-
+                    .background(Accent.copy(alpha = 0.24f), RoundedCornerShape(99.dp))
+                    .border(1.dp, Accent.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
+                    .clickable { }
             ) {
                 Text(
                     text = "Word",
                     style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                    color = TextColor,
+                    modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(6.dp))
 
-            Button(
-                onClick = {}, modifier = Modifier.border(
-                    1.dp, DarkGreen.copy(alpha = 0.45f),
-                    RoundedCornerShape(99.dp)
-                ),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = DarkGreen.copy(alpha = 0.24f),
-                )
-
+            Box(
+                modifier = Modifier
+                    .background(Cactus.copy(alpha = 0.24f), RoundedCornerShape(99.dp))
+                    .border(1.dp, Cactus.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
+                    .clickable { }
             ) {
                 Text(
                     text = "Translation",
                     style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                    color = TextColor,
+                    modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
                 )
             }
         }

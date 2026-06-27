@@ -2,6 +2,7 @@ package com.example.armadillolearn.feature.home
 
 import com.example.armadillolearn.Word
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import com.example.armadillolearn.core.ui.components.Card
@@ -16,7 +17,6 @@ fun CardsList(items: List<Word>) {
     Column() {
         SearchWord()
         LazyColumn(
-            modifier = Modifier
         ) {
             items(items) { item ->
                 Card(word = item.word, translation = item.translation, onDelete = {})

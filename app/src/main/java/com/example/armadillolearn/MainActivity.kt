@@ -22,6 +22,12 @@ import com.example.armadillolearn.core.ui.components.Header
 import androidx.compose.material3.MaterialTheme
 import com.example.armadillolearn.core.ui.theme.WordsTheme
 import com.example.armadillolearn.feature.home.HomeScreen
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowCompat
+import androidx.activity.SystemBarStyle
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.runtime.SideEffect
 
 data class Word(val word: String, val translation: String)
 
@@ -68,12 +74,34 @@ class MainActivity : ComponentActivity() {
             val isDarkSystem = isSystemInDarkTheme()
             var darkTheme by remember { mutableStateOf(isDarkSystem) }
             WordsTheme(darkTheme = darkTheme) {
+                val backgroundColor = MaterialTheme.colorScheme.background
+
+                SideEffect {
+                    // Обновляем цвета баров при смене темы
+                    enableEdgeToEdge(
+                        statusBarStyle = SystemBarStyle.light(
+                            Color.Transparent.toArgb(),
+                            Color.Transparent.toArgb()
+                        ),
+                        navigationBarStyle = SystemBarStyle.light(
+                            Color.Transparent.toArgb(),
+                            Color.Transparent.toArgb()
+                        )
+                    )
+
+                    // Устанавливаем цвет иконок
+                    val windowInsetsController =
+                        WindowCompat.getInsetsController(window, window.decorView)
+                    windowInsetsController?.isAppearanceLightStatusBars = !darkTheme
+                    windowInsetsController?.isAppearanceLightNavigationBars = !darkTheme
+                }
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
                     Column(
                         modifier = Modifier
+                            .navigationBarsPadding()
                             .fillMaxSize()
                             .padding(end = 24.dp, start = 24.dp, top = 14.dp)
                     ) {
