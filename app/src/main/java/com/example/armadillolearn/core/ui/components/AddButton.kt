@@ -14,7 +14,7 @@ import com.example.armadillolearn.core.ui.theme.Accent
 import com.example.armadillolearn.core.ui.theme.Text
 
 @Composable
-fun Button(
+fun AddButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {

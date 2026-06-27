@@ -3,7 +3,6 @@ package com.example.armadillolearn.feature.home
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import com.example.armadillolearn.core.ui.components.Button
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +25,7 @@ import com.example.armadillolearn.core.ui.theme.Accent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Color
+import com.example.armadillolearn.core.ui.components.AddButton
 import com.example.armadillolearn.core.ui.theme.mobileBody
 import com.example.armadillolearn.core.ui.theme.sheetTitle
 
@@ -71,7 +71,7 @@ fun EmptyScreen(modifier: Modifier = Modifier) {
         }
         Spacer(modifier = Modifier.height(22.dp))
 
-        Button(
+        AddButton(
             onClick = {}
         )
     }
