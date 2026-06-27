@@ -3,6 +3,8 @@ package com.example.armadillolearn.core.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+ 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +25,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
@@ -36,13 +42,14 @@ import androidx.compose.material3.ButtonDefaults
 import com.example.armadillolearn.core.ui.theme.Primary
 import com.example.armadillolearn.core.ui.theme.Accent
 import com.example.armadillolearn.core.ui.theme.Cactus
-import com.example.armadillolearn.core.ui.theme.Text as TextColor 
+import com.example.armadillolearn.core.ui.theme.Text as TextColor
 import com.example.armadillolearn.core.ui.theme.searchPlaceholder
 
 @Composable
 fun SearchWord() {
     val state = rememberTextFieldState()
     val focusManager = LocalFocusManager.current
+    var selectedFilter by remember { mutableStateOf("Word") }
 
     fun clear() {
         state.edit {
@@ -104,9 +111,15 @@ fun SearchWord() {
         ) {
             Box(
                 modifier = Modifier
-                    .background(Accent.copy(alpha = 0.24f), RoundedCornerShape(99.dp))
+                    .background(
+                        if (selectedFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
+                        RoundedCornerShape(99.dp)
+                    )
                     .border(1.dp, Accent.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
-                    .clickable { }
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { selectedFilter = "Word" }
             ) {
                 Text(
                     text = "Word",
@@ -120,9 +133,15 @@ fun SearchWord() {
 
             Box(
                 modifier = Modifier
-                    .background(Cactus.copy(alpha = 0.24f), RoundedCornerShape(99.dp))
+                    .background(
+                        if (selectedFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
+                        RoundedCornerShape(99.dp)
+                    )
                     .border(1.dp, Cactus.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
-                    .clickable { }
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { selectedFilter = "Translation" }
             ) {
                 Text(
                     text = "Translation",
