@@ -1,16 +1,23 @@
 package com.example.armadillolearn.feature.home
 
-
-import com.example.armadillolearn.Word
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.example.armadillolearn.feature.add_word.AddWordPopUpView
+import com.example.armadillolearn.feature.add_word.ValidationResult
 
 @Composable
-fun HomeScreen(items: List<Word>, onShowWindow: () -> Unit) {
+fun HomeScreen(
+    onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit
+) {
+    val viewModel: AddWordPopUpView = viewModel()
+    val items by viewModel.words.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -19,7 +26,7 @@ fun HomeScreen(items: List<Word>, onShowWindow: () -> Unit) {
         if (items.isEmpty()) {
             EmptyScreen(onShowWindow)
         } else {
-            CardsList(items, onShowWindow)
+            CardsList(onShowWindow, showToast)
         }
     }
 }

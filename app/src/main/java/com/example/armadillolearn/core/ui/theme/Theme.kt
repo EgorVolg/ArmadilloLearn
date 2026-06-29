@@ -14,7 +14,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 
 private val LightColorScheme = lightColorScheme(
     background = Primary,
-
     secondary = Cactus, surface = Secondary, onPrimary = Text, onBackground = Text, onSurface = Text
 )
 
@@ -24,11 +23,11 @@ private val DarkColorScheme = darkColorScheme(
     surface = Secondary,
     onPrimary = Text,
     onBackground = Text,
-    onSurface = Text
+    onSurface = Text,
+    error = ErrorRed
 )
 
 private val AppTypography = Typography(
-
     displayLarge = TextStyle(
         fontFamily = Nunito,
         fontWeight = FontWeight.ExtraBold,

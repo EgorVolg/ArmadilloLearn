@@ -22,11 +22,29 @@ import com.example.armadillolearn.core.ui.theme.Cards
 import com.example.armadillolearn.core.ui.theme.Primary
 import com.example.armadillolearn.core.ui.theme.wordCardTranslation
 import com.example.armadillolearn.core.ui.theme.wordCardWord
+import com.example.armadillolearn.data.repository.Word
+import androidx.compose.ui.platform.LocalContext
+import com.example.armadillolearn.feature.add_word.AddWordPopUpView
+import com.example.armadillolearn.feature.add_word.ValidationResult
 
 @Composable
 fun Card(
-    word: String, translation: String, onDelete: () -> Unit
+    item: Word,
+    viewModel: AddWordPopUpView,
+    showToast: (ValidationResult) -> Unit
 ) {
+    val context = LocalContext.current
+
+    fun deleteWord() {
+        viewModel.deleteWordAndReload(context, item)
+        showToast(
+            ValidationResult(
+                isValid = true,
+                message = "Word ${item.words[0]} deleted successfully"
+            )
+        )
+    }
+
     Row(
         modifier = Modifier
             .padding(top = 18.dp)
@@ -38,27 +56,27 @@ fun Card(
 
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = word,
+                text = item.words.joinToString(),
                 style = MaterialTheme.typography.wordCardWord,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
-            Text(text = translation, style = MaterialTheme.typography.wordCardTranslation)
+            Text(
+                text = item.translations.joinToString(),
+                style = MaterialTheme.typography.wordCardTranslation
+            )
         }
 
         IconButton(
-            onClick = onDelete,
-            modifier = Modifier
+            onClick = {
+                deleteWord()
+            }, modifier = Modifier
                 .padding(12.dp)
                 .background(
-                    Primary.copy(alpha = 0.58f),
-                    RoundedCornerShape(4.dp)
+                    Primary.copy(alpha = 0.58f), RoundedCornerShape(4.dp)
                 )
-
-
         ) {
             Icon(
-                modifier = Modifier
-                    .size(20.dp),
+                modifier = Modifier.size(20.dp),
                 painter = painterResource(id = R.drawable.remove_ico),
                 contentDescription = "Remove"
             )

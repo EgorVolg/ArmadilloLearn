@@ -7,9 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+
+
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.armadillolearn.core.ui.components.Header
 import androidx.compose.material3.MaterialTheme
@@ -29,683 +28,33 @@ import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.ui.Alignment
+
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import com.example.armadillolearn.core.ui.components.Toast
+
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.draw.shadow
 import com.example.armadillolearn.core.ui.theme.Primary
-import com.example.armadillolearn.feature.home.AddWordBlock
+import com.example.armadillolearn.feature.add_word.AddWordPopUpScreen
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.FastOutSlowInEasing
 
-data class Word(val word: String, val translation: String)
 
-val items = listOf(
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word(
-//        "Hello", "Привет"
-//    ),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word(
-//        "Hello", "Привет"
-//    ),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word(
-//        "Hello", "Привет"
-//    ),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word(
-//        "Hello", "Привет"
-//    ),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word(
-//        "Hello", "Привет"
-//    ),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-//    Word("Day", "День"),
-//    Word("Night", "Ночь"),
-//    Word("Love", "Любовь"),
-//    Word("Life", "Жизнь"),
-//    Word("Friend", "Друг"),
-//    Word("Work", "Работа"),
-//    Word("School", "Школа"),
-//    Word("Food", "Еда"),
-//    Word("Music", "Музыка"),
-//    Word("Happy", "Счастливый"),
-//    Word("Sad", "Грустный"),
-//    Word("Big", "Большой"),
-//    Word("Small", "Маленький"),
-//    Word("Good", "Хороший"),
-//    Word("Bad", "Плохой"),
-//    Word("Hello", "Привет"),
-//    Word("World", "Мир"),
-//    Word("Cat", "Кошка"),
-//    Word("Dog", "Собака"),
-//    Word("Book", "Книга"),
-//    Word("House", "Дом"),
-//    Word("Car", "Машина"),
-//    Word("Tree", "Дерево"),
-//    Word("Water", "Вода"),
-//    Word("Fire", "Огонь"),
-//    Word("Sun", "Солнце"),
-//    Word("Moon", "Луна"),
-//    Word("Star", "Звезда"),
-//    Word("Bird", "Птица"),
-//    Word("Fish", "Рыба"),
-//    Word("Time", "Время"),
-    Word("Day", "День"),
-    Word("Night", "Ночь"),
-    Word("Love", "Любовь"),
-    Word("Life", "Жизнь"),
-    Word("Friend", "Друг"),
-    Word("Work", "Работа"),
-    Word("School", "Школа"),
-    Word("Food", "Еда"),
-    Word("Music", "Музыка"),
-    Word("Happy", "Счастливый"),
-    Word("Sad", "Грустный"),
-    Word("Big", "Большой"),
-    Word("Small", "Маленький"),
-    Word("Good", "Хороший"),
-    Word("Bad", "Плохой"),
-    Word("Bad", "Плохой")
-)
+import kotlinx.coroutines.delay
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.armadillolearn.feature.add_word.AddWordPopUpView
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import com.example.armadillolearn.feature.add_word.ValidationResult
+import kotlin.time.Duration.Companion.milliseconds
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -714,6 +63,8 @@ class MainActivity : ComponentActivity() {
         actionBar?.hide()
         setContent {
             val isDarkSystem = isSystemInDarkTheme()
+            val addWordPopUpView: AddWordPopUpView = viewModel()
+            val words by addWordPopUpView.words.collectAsState()
 
             var darkTheme by remember {
                 mutableStateOf(isDarkSystem)
@@ -723,12 +74,30 @@ class MainActivity : ComponentActivity() {
                 mutableStateOf(false)
             }
 
+            var toastResult by remember {
+                mutableStateOf<ValidationResult?>(null)
+            }
+
+            LaunchedEffect(Unit) {
+                addWordPopUpView.loadWords(this@MainActivity)
+            }
+
+            LaunchedEffect(toastResult) {
+                if (toastResult != null) {
+                    delay(1200.milliseconds)
+                    toastResult = null
+                }
+            }
+
             fun onShowWindow() {
                 show = !show
             }
 
-            WordsTheme(darkTheme = darkTheme) {
+            fun showToast(result: ValidationResult) {
+                toastResult = result
+            }
 
+            WordsTheme(darkTheme = darkTheme) {
                 SideEffect {
                     enableEdgeToEdge(
                         statusBarStyle = SystemBarStyle.light(
@@ -762,17 +131,40 @@ class MainActivity : ComponentActivity() {
                                 )
                         ) {
                             Header(
-                                items.size, onThemeToggle = {
+                                words.size, onThemeToggle = {
                                     darkTheme = !darkTheme
                                 })
 
-                            HomeScreen(items) {
-                                onShowWindow()
+                            HomeScreen(
+                                onShowWindow = { onShowWindow() },
+                                showToast = { result -> showToast(result) })
+
+                        }
+
+                        toastResult?.let { result ->
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(top = 56.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Toast(result)
                             }
                         }
 
-                        if (show) {
-
+                        AnimatedVisibility(
+                            visible = show, enter = fadeIn(
+                                animationSpec = tween(
+                                    durationMillis = 300, easing = FastOutSlowInEasing
+                                )
+                            ), exit = fadeOut(
+                                animationSpec = tween(
+                                    durationMillis = 300,
+                                    delayMillis = 400,
+                                    easing = FastOutSlowInEasing
+                                )
+                            )
+                        ) {
                             // затемненный фон
                             Box(
                                 modifier = Modifier
@@ -783,24 +175,34 @@ class MainActivity : ComponentActivity() {
                                     .clickable {
                                         onShowWindow()
                                     })
+                        }
 
-                            // окно поверх
+                        // окно поверх
+                        AnimatedVisibility(
+                            visible = show, enter = slideInVertically(
+                                initialOffsetY = { fullHeight -> fullHeight },
+                                animationSpec = tween(
+                                    durationMillis = 400, easing = FastOutSlowInEasing
+                                )
+                            ), exit = slideOutVertically(
+                                targetOffsetY = { fullHeight -> fullHeight }, animationSpec = tween(
+                                    durationMillis = 400, easing = FastOutSlowInEasing
+                                )
+                            ), modifier = Modifier.align(Alignment.BottomCenter)
+                        ) {
                             Box(
                                 modifier = Modifier
-                                    .fillMaxSize()
                                     .padding(
-                                        start = 18.dp, end = 18.dp, top = 18.dp, bottom = 18.dp
-                                    ), contentAlignment = Alignment.BottomCenter
-                            ) {
-                                Box(
-                                    modifier = Modifier.clickable(
-                                    indication = null, interactionSource = remember {
-                                        MutableInteractionSource()
-                                    }) {}) {
-                                    AddWordBlock {
-                                        onShowWindow()
-                                    }
-                                }
+                                        start = 18.dp, end = 18.dp, bottom = 18.dp
+                                    )
+                                    .clickable(
+                                        indication = null, interactionSource = remember {
+                                            MutableInteractionSource()
+                                        }) {}) {
+                                AddWordPopUpScreen(
+                                    viewModel = addWordPopUpView,
+                                    onShowWindow = { onShowWindow() },
+                                    showToast = { result -> showToast(result) })
                             }
                         }
                     }
