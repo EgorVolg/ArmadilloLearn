@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(toastResult) {
                 if (toastResult != null) {
-                    delay(1200.milliseconds)
+                    delay(2400.milliseconds)
                     toastResult = null
                 }
             }

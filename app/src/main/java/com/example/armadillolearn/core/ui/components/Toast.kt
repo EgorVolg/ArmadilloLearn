@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.armadillolearn.core.ui.theme.Text
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.alpha
 import com.example.armadillolearn.R
 import com.example.armadillolearn.core.ui.theme.Cactus
 import com.example.armadillolearn.core.ui.theme.ErrorRed
@@ -31,6 +32,7 @@ import com.example.armadillolearn.feature.add_word.ValidationResult
 fun Toast(result: ValidationResult) {
     Row(
         modifier = Modifier
+
             .fillMaxWidth(0.9f)
             .heightIn(min = 65.dp)
             .background(Text, RoundedCornerShape(12.dp)),
@@ -56,7 +58,9 @@ fun Toast(result: ValidationResult) {
                 colorFilter = ColorFilter.tint(ErrorRed),
                 contentDescription = "Error",
             )
-            Text(result.message, color = ErrorRed, style = MaterialTheme.typography.titleMedium)
+            Text(
+                result.message, color = ErrorRed, style = MaterialTheme.typography.titleMedium
+            )
         }
     }
 }

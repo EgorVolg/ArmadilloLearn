@@ -54,7 +54,7 @@ fun Card(
         verticalAlignment = Alignment.CenterVertically,
     ) {
 
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp).fillMaxWidth(0.8f)) {
             Text(
                 text = item.words.joinToString(),
                 style = MaterialTheme.typography.wordCardWord,
