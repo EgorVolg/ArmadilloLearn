@@ -19,6 +19,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.graphics.Color
 import com.example.armadillolearn.core.ui.theme.Cards
@@ -157,7 +158,7 @@ fun AddWordPopUpScreen(
                 OutlinedTextField(
                     modifier = Modifier
                         .padding(start = 14.dp, end = 14.dp, bottom = 12.dp)
-                        .height(36.dp),
+                        .heightIn(min = 36.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = Color.Transparent,
                         unfocusedContainerColor = Color.Transparent,
@@ -198,7 +199,7 @@ fun AddWordPopUpScreen(
                 OutlinedTextField(
                     modifier = Modifier
                         .padding(start = 14.dp, end = 14.dp, bottom = 12.dp)
-                        .height(36.dp),
+                        .heightIn(min = 36.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = Color.Transparent,
                         unfocusedContainerColor = Color.Transparent,
