@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -195,6 +196,7 @@ class MainActivity : ComponentActivity() {
                                     .padding(
                                         start = 18.dp, end = 18.dp, bottom = 18.dp
                                     )
+                                    .imePadding()
                                     .clickable(
                                         indication = null, interactionSource = remember {
                                             MutableInteractionSource()
