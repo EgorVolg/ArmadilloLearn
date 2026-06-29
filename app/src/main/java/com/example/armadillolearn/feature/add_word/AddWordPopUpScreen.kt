@@ -97,33 +97,33 @@ fun AddWordPopUpScreen(
             .background(Cards, RoundedCornerShape(30.dp))
             .padding(
                 bottom = 24.dp, top = 18.dp, start = 18.dp, end = 18.dp
-            ),
+            )
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    var totalDrag = 0f
+
+                    verticalDrag(down.id) { change ->
+                        val dragAmount = change.positionChange().y
+                        totalDrag += dragAmount
+                        offsetY += dragAmount
+                        change.consume()
+                    }
+
+                    if (totalDrag > 100f) {
+                        onShowWindow()
+                    } else {
+                        offsetY = 0f
+                    }
+                }
+            },
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
 
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .pointerInput(Unit) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown()
-                        var totalDrag = 0f
-
-                        verticalDrag(down.id) { change ->
-                            val dragAmount = change.positionChange().y
-                            totalDrag += dragAmount
-                            offsetY += dragAmount
-                            change.consume()
-                        }
-
-                        if (totalDrag > 100f) {
-                            onShowWindow()
-                        } else {
-                            offsetY = 0f
-                        }
-                    }
-                }, contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
         ) {
             Spacer(
                 modifier = Modifier
@@ -134,6 +134,25 @@ fun AddWordPopUpScreen(
         }
 
         Column(
+            modifier = Modifier.pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    var totalDrag = 0f
+
+                    verticalDrag(down.id) { change ->
+                        val dragAmount = change.positionChange().y
+                        totalDrag += dragAmount
+                        offsetY += dragAmount
+                        change.consume()
+                    }
+
+                    if (totalDrag > 100f) {
+                        onShowWindow()
+                    } else {
+                        offsetY = 0f
+                    }
+                }
+            },
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
