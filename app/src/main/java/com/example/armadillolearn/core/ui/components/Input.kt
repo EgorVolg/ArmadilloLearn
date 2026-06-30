@@ -23,10 +23,13 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
@@ -39,21 +42,27 @@ import androidx.compose.material3.IconButton
 import com.example.armadillolearn.core.ui.theme.Primary
 import com.example.armadillolearn.core.ui.theme.Accent
 import com.example.armadillolearn.core.ui.theme.Cactus
-import com.example.armadillolearn.core.ui.theme.Text as TextColor
 import com.example.armadillolearn.core.ui.theme.searchPlaceholder
 
 @Composable
-fun SearchWord() {
+fun SearchWord(
+    selectedFilter: MutableStateFlow<String>,
+    onSearchChanged: (query: String, filter: String) -> Unit
+) {
     val state = rememberTextFieldState()
     val focusManager = LocalFocusManager.current
-    var selectedFilter by remember { mutableStateOf("Word") }
+    val currentFilter by selectedFilter.collectAsState()
 
     fun clear() {
         state.edit {
             replace(0, length, "")
         }
-
+        onSearchChanged("", currentFilter)
         focusManager.clearFocus()
+    }
+
+    LaunchedEffect(state.text) {
+        onSearchChanged(state.text.toString(), currentFilter)
     }
 
     OutlinedTextField(
@@ -65,7 +74,9 @@ fun SearchWord() {
             )
         },
         modifier = Modifier
+            .padding(bottom = 16.dp)
             .fillMaxWidth()
+            .background(Color.Transparent)
             .height(56.dp),
         state = state,
         textStyle = MaterialTheme.typography.labelLarge.copy(
@@ -100,28 +111,30 @@ fun SearchWord() {
                     )
                 }
             }
-        })
+        }
+    )
 
     if (state.text.isNotEmpty()) {
         Row(
-            modifier = Modifier.padding(top = 18.dp)
         ) {
             Box(
                 modifier = Modifier
                     .background(
-                        if (selectedFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
+                        if (currentFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
                         RoundedCornerShape(99.dp)
                     )
                     .border(1.dp, Accent.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { selectedFilter = "Word" }
+                    ) {
+                        onSearchChanged(state.text.toString(), "Word")
+                    }
             ) {
                 Text(
                     text = "Word",
                     style = MaterialTheme.typography.labelSmall,
-                    color = TextColor,
+                    color = Text,
                     modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
                 )
             }
@@ -131,19 +144,21 @@ fun SearchWord() {
             Box(
                 modifier = Modifier
                     .background(
-                        if (selectedFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
+                        if (currentFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
                         RoundedCornerShape(99.dp)
                     )
                     .border(1.dp, Cactus.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { selectedFilter = "Translation" }
+                    ) {
+                        onSearchChanged(state.text.toString(), "Translation")
+                    }
             ) {
                 Text(
                     text = "Translation",
                     style = MaterialTheme.typography.labelSmall,
-                    color = TextColor,
+                    color = Text,
                     modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
                 )
             }
