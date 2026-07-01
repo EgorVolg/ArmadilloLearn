@@ -39,10 +39,11 @@ class AddWordPopUpView : ViewModel() {
                 _words.value = allWords
             } else {
                 _words.value = allWords.filter { word ->
+                    val normalizedQuery = query.replace(" ", "")
                     when (filter) {
-                        "Word" -> word.words.any { it.contains(query, ignoreCase = true) }
-                        "Translation" -> word.translations.any { it.contains(query, ignoreCase = true) }
-                        else -> word.words.any { it.contains(query, ignoreCase = true) }
+                        "Word" -> word.words.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
+                        "Translation" -> word.translations.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
+                        else -> word.words.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
                     }
                 }
             }

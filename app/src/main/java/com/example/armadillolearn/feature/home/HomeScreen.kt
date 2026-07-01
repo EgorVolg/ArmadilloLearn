@@ -12,28 +12,25 @@ import com.example.armadillolearn.feature.add_word.AddWordPopUpView
 import com.example.armadillolearn.feature.add_word.ValidationResult
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
-import com.example.armadillolearn.data.repository.getWords
 
 @Composable
 fun HomeScreen(
     onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit
 ) {
     val viewModel: AddWordPopUpView = viewModel()
-    val items by viewModel.words.collectAsState()
+    val allWords by viewModel.allWords.collectAsState()
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.loadWords(context)
     }
 
-    val wordsCount = getWords(context).size
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight()
     ) {
-        if (wordsCount == 0) {
+        if (allWords.isEmpty()) {
             EmptyScreen(onShowWindow)
         } else {
             CardsList(onShowWindow, showToast)
