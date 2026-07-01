@@ -49,6 +49,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.armadillolearn.feature.add_word.AddWordPopUpView
+import com.example.armadillolearn.feature.splash_screen.SplashScreen
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -82,8 +83,19 @@ class MainActivity : ComponentActivity() {
                 mutableStateOf<ValidationResult?>(null)
             }
 
+            var showSplash by remember {
+                mutableStateOf(true)
+            }
+
             LaunchedEffect(Unit) {
                 addWordPopUpView.loadWords(this@MainActivity)
+            }
+
+            LaunchedEffect(Unit) {
+                if (showSplash) {
+                    delay(1000.milliseconds)
+                    showSplash = false
+                }
             }
 
             LaunchedEffect(toastResult) {
@@ -121,95 +133,102 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background
                 ) {
 
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .navigationBarsPadding()
-                    ) {
+                    if (showSplash) {
 
-                        Column(
+                        SplashScreen()
+
+                    } else {
+
+                        Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(
-                                    start = 24.dp, end = 24.dp, top = 14.dp
-                                )
+                                .navigationBarsPadding()
                         ) {
-                            Header(
-                                cardCount = items.size,
-                                searchQuery = searchQuery.isNotEmpty(),
-                                onThemeToggle = {
-                                    darkTheme = !darkTheme
-                                })
 
-                            HomeScreen(
-                                onShowWindow = { onShowWindow() },
-                                showToast = { result -> showToast(result) })
-
-                        }
-
-                        toastResult?.let { result ->
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(top = 56.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Toast(result)
-                            }
-                        }
-
-                        AnimatedVisibility(
-                            visible = show, enter = fadeIn(
-                                animationSpec = tween(
-                                    durationMillis = 300, easing = FastOutSlowInEasing
-                                )
-                            ), exit = fadeOut(
-                                animationSpec = tween(
-                                    durationMillis = 300,
-                                    delayMillis = 400,
-                                    easing = FastOutSlowInEasing
-                                )
-                            )
-                        ) {
-                            // затемненный фон
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Primary.copy(alpha = 0.72f)
-                                    )
-                                    .clickable {
-                                        onShowWindow()
-                                    })
-                        }
-
-                        // окно поверх
-                        AnimatedVisibility(
-                            visible = show, enter = slideInVertically(
-                                initialOffsetY = { fullHeight -> fullHeight },
-                                animationSpec = tween(
-                                    durationMillis = 400, easing = FastOutSlowInEasing
-                                )
-                            ), exit = slideOutVertically(
-                                targetOffsetY = { fullHeight -> fullHeight }, animationSpec = tween(
-                                    durationMillis = 400, easing = FastOutSlowInEasing
-                                )
-                            ), modifier = Modifier.align(Alignment.BottomCenter)
-                        ) {
-                            Box(
-                                modifier = Modifier
                                     .padding(
-                                        start = 18.dp, end = 18.dp, bottom = 18.dp
+                                        start = 24.dp, end = 24.dp, top = 14.dp
                                     )
-                                    .imePadding()
-                                    .clickable(
-                                        indication = null, interactionSource = remember {
-                                            MutableInteractionSource()
-                                        }) {}) {
-                                AddWordPopUpScreen(
-                                    viewModel = addWordPopUpView,
+                            ) {
+                                Header(
+                                    cardCount = items.size,
+                                    searchQuery = searchQuery.isNotEmpty(),
+                                    onThemeToggle = {
+                                        darkTheme = !darkTheme
+                                    })
+
+                                HomeScreen(
                                     onShowWindow = { onShowWindow() },
                                     showToast = { result -> showToast(result) })
+
+                            }
+
+                            toastResult?.let { result ->
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(top = 56.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Toast(result)
+                                }
+                            }
+
+                            AnimatedVisibility(
+                                visible = show, enter = fadeIn(
+                                    animationSpec = tween(
+                                        durationMillis = 300, easing = FastOutSlowInEasing
+                                    )
+                                ), exit = fadeOut(
+                                    animationSpec = tween(
+                                        durationMillis = 300,
+                                        delayMillis = 400,
+                                        easing = FastOutSlowInEasing
+                                    )
+                                )
+                            ) {
+                                // затемненный фон
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(
+                                            Primary.copy(alpha = 0.72f)
+                                        )
+                                        .clickable {
+                                            onShowWindow()
+                                        })
+                            }
+
+                            // окно поверх
+                            AnimatedVisibility(
+                                visible = show, enter = slideInVertically(
+                                    initialOffsetY = { fullHeight -> fullHeight },
+                                    animationSpec = tween(
+                                        durationMillis = 400, easing = FastOutSlowInEasing
+                                    )
+                                ), exit = slideOutVertically(
+                                    targetOffsetY = { fullHeight -> fullHeight }, animationSpec = tween(
+                                        durationMillis = 400, easing = FastOutSlowInEasing
+                                    )
+                                ), modifier = Modifier.align(Alignment.BottomCenter)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .padding(
+                                            start = 18.dp, end = 18.dp, bottom = 18.dp
+                                        )
+                                        .imePadding()
+                                        .clickable(
+                                            indication = null, interactionSource = remember {
+                                                MutableInteractionSource()
+                                            }) {}) {
+                                    AddWordPopUpScreen(
+                                        viewModel = addWordPopUpView,
+                                        onShowWindow = { onShowWindow() },
+                                        showToast = { result -> showToast(result) })
+                                }
                             }
                         }
                     }

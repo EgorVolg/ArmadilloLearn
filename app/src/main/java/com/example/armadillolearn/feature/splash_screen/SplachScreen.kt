@@ -1,6 +1,7 @@
-package com.example.armadillolearn.feature.SplachScreen
+package com.example.armadillolearn.feature.splash_screen
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,9 +26,10 @@ import com.example.armadillolearn.core.ui.theme.sheetTitle
 
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier) {
-
     Column(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
