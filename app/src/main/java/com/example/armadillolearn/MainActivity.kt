@@ -65,6 +65,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val isDarkSystem = isSystemInDarkTheme()
             val addWordPopUpView: AddWordPopUpView = viewModel()
+            val items by addWordPopUpView.words.collectAsState()
+            val searchQuery by addWordPopUpView.searchQuery.collectAsState()
             val words by addWordPopUpView.words.collectAsState()
             val allWords by addWordPopUpView.allWords.collectAsState()
 
@@ -133,7 +135,8 @@ class MainActivity : ComponentActivity() {
                                 )
                         ) {
                             Header(
-                                cardCount = allWords.size,
+                                cardCount = items.size,
+                                searchQuery = searchQuery.isNotEmpty(),
                                 onThemeToggle = {
                                     darkTheme = !darkTheme
                                 })

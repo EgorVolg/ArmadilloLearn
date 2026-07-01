@@ -32,6 +32,7 @@ class AddWordPopUpView : ViewModel() {
 
     fun searchWords(query: String, filter: String, context: Context) {
         viewModelScope.launch {
+            searchQuery.value = query
             selectedFilter.value = filter
             val allWords = if (_allWords.value.isEmpty()) getWords(context) else _allWords.value
 

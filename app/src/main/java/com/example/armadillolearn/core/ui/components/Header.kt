@@ -22,35 +22,42 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 
 @Composable
-fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0) {
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(bottom = 24.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.height(55.dp)) {
+fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(bottom = 24.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.height(55.dp)) {
+            if (!searchQuery) {
                 Text(
-                    text = "Мои слова",
-                    style = MaterialTheme.typography.displayMedium
+                    text = "Мои слова", style = MaterialTheme.typography.displayMedium
                 )
 
                 if (cardCount > 0) {
                     Text(
-                        text = "$cardCount карточек",
-                        style = MaterialTheme.typography.bodySmall
+                        text = "$cardCount карточек", style = MaterialTheme.typography.bodySmall
                     )
                 }
-
+            } else {
+                Text(
+                    text = "Поиск", style = MaterialTheme.typography.displayMedium
+                )
             }
+        }
 
+        if (!searchQuery) {
             Image(
                 painter = painterResource(R.drawable.potted_plant),
                 contentDescription = "Toggle theme",
-                modifier = Modifier.clickable { onThemeToggle() }
+                modifier = Modifier.clickable { onThemeToggle() })
+        } else {
+            Text(
+                text = "$cardCount найдено", style = MaterialTheme.typography.bodySmall
             )
         }
+    }
 }
