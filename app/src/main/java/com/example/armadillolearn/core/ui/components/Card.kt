@@ -22,14 +22,14 @@ import com.example.armadillolearn.core.ui.theme.Cards
 import com.example.armadillolearn.core.ui.theme.Primary
 import com.example.armadillolearn.core.ui.theme.wordCardTranslation
 import com.example.armadillolearn.core.ui.theme.wordCardWord
-import com.example.armadillolearn.data.repository.Word
+import com.example.armadillolearn.data.repository.UserWord
 import androidx.compose.ui.platform.LocalContext
 import com.example.armadillolearn.feature.add_word.AddWordPopUpView
 import com.example.armadillolearn.feature.add_word.ValidationResult
 
 @Composable
 fun Card(
-    item: Word,
+    item: UserWord,
     viewModel: AddWordPopUpView,
     showToast: (ValidationResult) -> Unit
 ) {
