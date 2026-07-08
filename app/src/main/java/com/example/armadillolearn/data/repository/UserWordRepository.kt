@@ -6,7 +6,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-data class Word(
+data class UserWord(
     val id: String = java.util.UUID.randomUUID().toString(),
     val words: List<String>,
     val translations: List<String>,
@@ -15,7 +15,7 @@ data class Word(
 
 private const val WORDS_FILE_NAME = "words.json"
 
-private fun loadWordsFromFile(context: Context): List<Word> {
+private fun loadUserWordsFromFile(context: Context): List<UserWord> {
     return try {
         val file = File(context.filesDir, WORDS_FILE_NAME)
         if (!file.exists()) return emptyList()
@@ -25,7 +25,7 @@ private fun loadWordsFromFile(context: Context): List<Word> {
 
         (0 until jsonArray.length()).map { index ->
             val jsonObject = jsonArray.getJSONObject(index)
-            Word(
+            UserWord(
                 id = jsonObject.getString("id"),
                 words = jsonObject.getJSONArray("words").let { arr ->
                     (0 until arr.length()).map { arr.getString(it) }
@@ -42,7 +42,7 @@ private fun loadWordsFromFile(context: Context): List<Word> {
     }
 }
 
-private fun saveWordsToFile(context: Context, words: List<Word>) {
+private fun saveUserWordsToFile(context: Context, words: List<UserWord>) {
     try {
         val jsonArray = JSONArray()
         words.forEach { word ->
@@ -63,16 +63,16 @@ private fun saveWordsToFile(context: Context, words: List<Word>) {
     }
 }
 
-fun getWords(context: Context): List<Word> {
-    val savedWords = loadWordsFromFile(context)
-    return savedWords
+fun getUserWords(context: Context): List<UserWord> {
+    val savedUserWords = loadUserWordsFromFile(context)
+    return savedUserWords
 }
 
-fun addWord(context: Context, word: Word): Boolean {
+fun addUserWord(context: Context, word: UserWord): Boolean {
     return try {
-        val currentWords = loadWordsFromFile(context).toMutableList()
+        val currentWords = loadUserWordsFromFile(context).toMutableList()
         currentWords.add(word)
-        saveWordsToFile(context, currentWords)
+        saveUserWordsToFile(context, currentWords)
         true
     } catch (e: Exception) {
         Log.e("WordRepository", "Error adding word", e)
@@ -80,10 +80,10 @@ fun addWord(context: Context, word: Word): Boolean {
     }
 }
 
-fun deleteWord(context: Context, id: String) {
-    val currentWords = loadWordsFromFile(context).toMutableList()
+fun deleteUserWord(context: Context, id: String) {
+    val currentWords = loadUserWordsFromFile(context).toMutableList()
     currentWords.removeAll { it.id == id }
-    saveWordsToFile(context, currentWords)
+    saveUserWordsToFile(context, currentWords)
 }
 
 
