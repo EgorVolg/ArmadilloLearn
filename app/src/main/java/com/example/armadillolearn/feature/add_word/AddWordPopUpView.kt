@@ -3,28 +3,36 @@ package com.example.armadillolearn.feature.add_word
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.armadillolearn.data.repository.Word
-import com.example.armadillolearn.data.repository.getWords
+import com.example.armadillolearn.data.repository.UserWord
+import com.example.armadillolearn.data.repository.WordFromDictionary
+import com.example.armadillolearn.data.repository.getUserWords
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-import com.example.armadillolearn.data.repository.addWord
-import com.example.armadillolearn.data.repository.deleteWord
+import com.example.armadillolearn.data.repository.addUserWord
+import com.example.armadillolearn.data.repository.deleteUserWord
+import com.example.armadillolearn.data.repository.fetchWordFromApi
+
+val flagsList: List<Pair<String, String>> = listOf(
+    "it" to "it",
+    "gb" to "en",
+    "bg" to "bg",
+)
 
 class AddWordPopUpView : ViewModel() {
-    private val _allWords = MutableStateFlow<List<Word>>(emptyList())
-    val allWords: StateFlow<List<Word>> = _allWords.asStateFlow()
-    private val _words = MutableStateFlow<List<Word>>(emptyList())
-    val words: StateFlow<List<Word>> = _words.asStateFlow()
+    private val _allWords = MutableStateFlow<List<UserWord>>(emptyList())
+    val allWords: StateFlow<List<UserWord>> = _allWords.asStateFlow()
+    private val _words = MutableStateFlow<List<UserWord>>(emptyList())
+    val words: StateFlow<List<UserWord>> = _words.asStateFlow()
     val searchQuery = MutableStateFlow("")
     val selectedFilter = MutableStateFlow("Word")
 
 
     fun loadWords(context: Context) {
         viewModelScope.launch {
-            val loadedWords = getWords(context)
+            val loadedWords = getUserWords(context)
             _allWords.value = loadedWords
             _words.value = loadedWords
         }
@@ -34,7 +42,7 @@ class AddWordPopUpView : ViewModel() {
         viewModelScope.launch {
             searchQuery.value = query
             selectedFilter.value = filter
-            val allWords = if (_allWords.value.isEmpty()) getWords(context) else _allWords.value
+            val allWords = if (_allWords.value.isEmpty()) getUserWords(context) else _allWords.value
 
             if (query.isEmpty()) {
                 _words.value = allWords
@@ -42,27 +50,51 @@ class AddWordPopUpView : ViewModel() {
                 _words.value = allWords.filter { word ->
                     val normalizedQuery = query.replace(" ", "")
                     when (filter) {
-                        "Word" -> word.words.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
-                        "Translation" -> word.translations.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
-                        else -> word.words.any { it.replace(" ", "").contains(normalizedQuery, ignoreCase = true) }
+                        "Word" -> word.words.any {
+                            it.replace(" ", "").contains(normalizedQuery, ignoreCase = true)
+                        }
+
+                        "Translation" -> word.translations.any {
+                            it.replace(" ", "").contains(normalizedQuery, ignoreCase = true)
+                        }
+
+                        else -> word.words.any {
+                            it.replace(" ", "").contains(normalizedQuery, ignoreCase = true)
+                        }
                     }
                 }
             }
         }
     }
 
-    fun addWordAndReload(context: Context, word: Word): Boolean {
-        return addWord(context, word).also {
+    fun addWordAndReload(context: Context, word: UserWord): Boolean {
+        return addUserWord(context, word).also {
             if (it) {
                 loadWords(context)
             }
         }
     }
 
-    fun deleteWordAndReload(context: Context, word: Word) {
+    fun deleteWordAndReload(context: Context, word: UserWord) {
         viewModelScope.launch {
-            deleteWord(context, word.id)
+            deleteUserWord(context, word.id)
             loadWords(context)
         }
+    }
+
+    private var lastFetchTime = 0L
+    private val throttleInterval = 300L
+
+    fun chooseLanguage() {
+        
+    }
+
+    fun fetchFromApi(lang: String, word: String): List<WordFromDictionary> {
+        val now = System.currentTimeMillis()
+        if (now - lastFetchTime < throttleInterval) {
+            return emptyList()
+        }
+        lastFetchTime = now
+        return fetchWordFromApi(lang, word)
     }
 }
