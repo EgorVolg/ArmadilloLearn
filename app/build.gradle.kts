@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.armadillolearn"
+    namespace = "com.armadillolearn"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.armadillolearn"
+        applicationId = "com.armadillolearn"
 
         minSdk = 24
         targetSdk = 37
