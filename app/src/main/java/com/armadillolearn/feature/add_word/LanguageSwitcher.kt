@@ -29,7 +29,6 @@ import androidx.compose.ui.res.painterResource
 
 @Composable
 fun LanguageSwitcher(closeFlagList: () -> Unit, flagId: Int) {
-
     Box(
         modifier = Modifier
             .width(50.dp)

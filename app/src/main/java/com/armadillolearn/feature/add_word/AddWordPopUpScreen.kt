@@ -153,9 +153,9 @@ fun AddWordPopUpScreen(
                 state = wordState,
                 showList = showWordsList.value,
                 error = wordError,
-                hasAttemptedSave = viewModel.hasAttemptedSave.value,
                 isFocused = isWordFocused,
-                onFocusChange = ::onFocusChangeWord
+                onFocusChange = ::onFocusChangeWord,
+                language = "ru"
             )
 
             WordInput(
@@ -163,9 +163,9 @@ fun AddWordPopUpScreen(
                 state = translationState,
                 showList = showTranslationList.value,
                 error = translationError,
-                hasAttemptedSave = viewModel.hasAttemptedSave.value,
                 isFocused = isTranslationFocused,
-                onFocusChange = ::onFocusChangeTranslation
+                onFocusChange = ::onFocusChangeTranslation,
+                language = viewModel.flagState.value
             )
 
             Button(
@@ -207,7 +207,6 @@ fun AddWordPopUpScreen(
                 ) {
                     FlagsList(
                         modifier = Modifier.padding(vertical = 10.dp),
-                        flags = flagsList,
                         onFlagSelected = ::onFlagSelected
                     )
                 }

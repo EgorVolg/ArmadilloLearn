@@ -1,5 +1,6 @@
 package com.armadillolearn.feature.add_word
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -22,19 +27,51 @@ import com.armadillolearn.core.ui.theme.ErrorRed
 import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.Text
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
+import com.armadillolearn.data.repository.WordFromDictionary
+import com.armadillolearn.data.repository.fetchWordFromApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+
+private fun mapToApiLanguage(flagCode: String): String? {
+    return when (flagCode) {
+        "gb" -> "en"
+        "it" -> "it"
+        "bg" -> "bg" 
+        else -> null
+    }
+}
 
 @Composable
 fun WordInput(
     state: TextFieldState,
     isFocused: Boolean,
+    language: String,
     showList: Boolean,
     error: Boolean,
     title: String,
     onFocusChange: (Boolean) -> Unit,
-    hasAttemptedSave: Boolean = false
 ) {
+    val apiLanguage = remember(language) { mapToApiLanguage(language) }
+    val wordList = remember { mutableStateOf(emptyList<WordFromDictionary>()) }
+
+    LaunchedEffect(apiLanguage) {
+        snapshotFlow { state.text.toString() }
+            .map { it.trim() }
+            .distinctUntilChanged()
+            .filter { it.length >= 2 }
+            .collect { text ->
+                val lang = apiLanguage
+                if (lang != null) {
+                    delay(300L)
+                    wordList.value = fetchWordFromApi(lang, text)
+                } else {
+                    wordList.value = emptyList()
+                }
+            }
+    }
+
     Column {
         Column(
             modifier = Modifier
@@ -97,7 +134,7 @@ fun WordInput(
         }
 
         if (showList && isFocused) {
-            SupplyWordsList()
+            SupplyWordsList(word = wordList.value)
         }
     }
 }

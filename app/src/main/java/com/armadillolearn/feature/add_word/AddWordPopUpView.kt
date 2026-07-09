@@ -15,11 +15,7 @@ import com.armadillolearn.data.repository.addUserWord
 import com.armadillolearn.data.repository.deleteUserWord
 import com.armadillolearn.data.repository.fetchWordFromApi
 
-val flagsList: List<Pair<String, String>> = listOf(
-    "it" to "it",
-    "gb" to "en",
-    "bg" to "bg",
-)
+
 
 class AddWordPopUpView : ViewModel() {
     private val _allWords = MutableStateFlow<List<UserWord>>(emptyList())
@@ -28,7 +24,6 @@ class AddWordPopUpView : ViewModel() {
     val words: StateFlow<List<UserWord>> = _words.asStateFlow()
     val searchQuery = MutableStateFlow("")
     val selectedFilter = MutableStateFlow("Word")
-
     val wordError = MutableStateFlow(false)
     val translationError = MutableStateFlow(false)
     val hasAttemptedSave = MutableStateFlow(false)
@@ -89,11 +84,7 @@ class AddWordPopUpView : ViewModel() {
     private var lastFetchTime = 0L
     private val throttleInterval = 300L
 
-    fun chooseLanguage() {
-        
-    }
-
-    fun fetchFromApi(lang: String, word: String): List<WordFromDictionary> {
+    suspend fun fetchFromApi(lang: String, word: String): List<WordFromDictionary> {
         val now = System.currentTimeMillis()
         if (now - lastFetchTime < throttleInterval) {
             return emptyList()
