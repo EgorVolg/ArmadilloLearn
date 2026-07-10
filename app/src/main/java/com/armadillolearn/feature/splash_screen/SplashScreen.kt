@@ -16,9 +16,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Accent
+import com.armadillolearn.core.ui.theme.RadiusImage
+import com.armadillolearn.core.ui.theme.SizeBorderThin
+import com.armadillolearn.core.ui.theme.SizeImageLarge
+import com.armadillolearn.core.ui.theme.SizeSpacerLarge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.armadillolearn.core.ui.theme.mobileBody
@@ -36,23 +41,23 @@ fun SplashScreen(modifier: Modifier = Modifier) {
 
         Image(
             painter = painterResource(id = R.drawable.ic_launcher_playstore),
-            contentDescription = "App logo",
+            contentDescription = stringResource(R.string.app_logo),
             modifier = Modifier
-                .size(132.dp)
-                .clip(RoundedCornerShape(100.dp))
-                .border(2.dp, Accent, RoundedCornerShape(100.dp))
+                .size(SizeImageLarge)
+                .clip(RoundedCornerShape(RadiusImage))
+                .border(SizeBorderThin, Accent, RoundedCornerShape(RadiusImage))
         )
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(SizeSpacerLarge))
 
             Text(
-                text = "Armadillo Learn",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.sheetTitle,
                 textAlign = TextAlign.Center
             )
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(SizeSpacerLarge))
 
-        Text(text = "Let's start together!", style = MaterialTheme.typography.mobileBody)
+        Text(text = stringResource(R.string.let_start_together), style = MaterialTheme.typography.mobileBody)
     }
 }

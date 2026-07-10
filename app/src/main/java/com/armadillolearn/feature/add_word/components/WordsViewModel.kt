@@ -1,6 +1,7 @@
 package com.armadillolearn.feature.add_word.components
 
 import android.content.Context
+import com.armadillolearn.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.armadillolearn.data.repository.UserWord
@@ -12,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class AddWordPopUpView : ViewModel() {
+class WordsViewModel : ViewModel() {
     private val _allWords = MutableStateFlow<List<UserWord>>(emptyList())
     val allWords: StateFlow<List<UserWord>> = _allWords.asStateFlow()
     private val _words = MutableStateFlow<List<UserWord>>(emptyList())
@@ -77,8 +78,8 @@ class AddWordPopUpView : ViewModel() {
     }
 
     fun validate(word: String, translation: String) {
-        wordError.value = validateWord(word)
-        translationError.value = validateTranslation(translation)
+        wordError.value = hasWordError(word)
+        translationError.value = hasTranslationError(translation)
     }
 
     fun save(
@@ -94,17 +95,14 @@ class AddWordPopUpView : ViewModel() {
             return
         }
 
-        addWordAndReload(
-            context, UserWord(
-                words = listOf(wordText), translations = listOf(translationText)
-            )
+        val saved = addWordAndReload(
+            context, UserWord(words = listOf(wordText), translations = listOf(translationText))
         )
-
-        onSuccess()
-        showToast(
-            ValidationResult(
-                isValid = true, message = "Word saved successfully"
-            )
-        )
+        if (saved) {
+            onSuccess()
+            showToast(ValidationResult(true, context.getString(R.string.word_saved_successfully)))
+        } else {
+            showToast(ValidationResult(false, context.getString(R.string.could_not_save_word)))
+        }
     }
 }

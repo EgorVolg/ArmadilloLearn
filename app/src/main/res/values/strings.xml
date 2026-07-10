@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Armadillo Learn</string>
+    <string name="my_words">My words</string>
+    <string name="cards_count">%d cards</string>
+    <string name="search">Search</string>
+    <string name="found_count">%d found</string>
+    <string name="nothing_found">Nothing found :(</string>
+    <string name="word">Word</string>
+    <string name="translation">Translation</string>
+    <string name="save">Save</string>
+    <string name="word_saved_successfully">Word saved successfully</string>
+    <string name="word_deleted_successfully">Word %s deleted successfully</string>
+    <string name="add_word_button">Add word button</string>
+    <string name="toggle_theme">Toggle theme</string>
+    <string name="remove">Remove</string>
+    <string name="app_logo">App logo</string>
+    <string name="let_start_together">Let\'s start together!</string>
+    <string name="search_hint">Search</string>
+    <string name="add_word">Add word</string>
+    <string name="field_cannot_be_empty">Field %s cannot be empty!</string>
+    <string name="enter_the">Enter the %s</string>
+    <string name="done_successfully">Done successfully</string>
+    <string name="error">Error</string>
+    <string name="could_not_save_word">Couldn\'t save the word, try again</string>
+    <string name="flag">Flag</string>
+    <string name="clear">Clear</string>
+</resources>

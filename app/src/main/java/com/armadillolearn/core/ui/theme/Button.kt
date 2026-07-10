@@ -2,13 +2,16 @@ package com.armadillolearn.core.ui.theme
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -18,34 +21,47 @@ fun SmallButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    containerColor: Color = Color.Unspecified,
+    contentColor: Color = Color.Unspecified,
     borderColor: Color? = null,
     content: @Composable () -> Unit
 ) {
-    val buttonModifier = if (borderColor != null) {
-        modifier
-            .height(26.dp)
-            .border(
-                border = BorderStroke(1.dp, borderColor),
-                shape = RoundedCornerShape(99.dp)
-            )
-    } else {
-        modifier.height(26.dp)
-    }
+    val shape = RoundedCornerShape(99.dp)
 
-    Button(
-        onClick = onClick,
-        modifier = buttonModifier,
-        enabled = enabled,
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 7.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = containerColor,
-            contentColor = contentColor
-        ),
-        shape = RoundedCornerShape(99.dp),
-        content = {
+    val surfaceModifier = modifier
+        .heightIn(min = 26.dp)
+        .let { mod ->
+            if (borderColor != null) {
+                mod.border(
+                    border = BorderStroke(1.dp, borderColor),
+                    shape = shape
+                )
+            } else {
+                mod
+            }
+        }
+        .then(
+            if (enabled) {
+                Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick
+                )
+            } else {
+                Modifier
+            }
+        )
+
+    Surface(
+        modifier = surfaceModifier,
+        shape = shape,
+        color = containerColor,
+        contentColor = contentColor
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+        ) {
             content()
         }
-    )
+    }
 }

@@ -8,10 +8,14 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Accent
 import com.armadillolearn.core.ui.theme.Text
+import com.armadillolearn.core.ui.theme.SizeAddButton
+import com.armadillolearn.core.ui.theme.SizeImageSmall
+import com.armadillolearn.core.ui.theme.SizeContentPadding
 
 @Composable
 fun AddButton(
@@ -20,9 +24,9 @@ fun AddButton(
 ) {
     androidx.compose.material3.Button(
         onClick = onClick,
-        modifier = modifier.size(62.dp),
+        modifier = modifier.size(SizeAddButton),
         shape = CircleShape,
-        contentPadding = PaddingValues(18.dp),
+        contentPadding = PaddingValues(SizeContentPadding),
         colors =
             ButtonDefaults.buttonColors(
                 containerColor = Accent,
@@ -30,9 +34,9 @@ fun AddButton(
             )
     ) {
         Image(
-            modifier = Modifier.size(26.dp),
+            modifier = Modifier.size(SizeImageSmall),
             painter = painterResource(R.drawable.plus),
-            contentDescription = "Add word button"
+            contentDescription = stringResource(R.string.add_word_button)
         )
     }
 }

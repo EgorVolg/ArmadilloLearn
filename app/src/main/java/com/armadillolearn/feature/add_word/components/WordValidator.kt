@@ -1,9 +1,9 @@
 package com.armadillolearn.feature.add_word.components
 
-fun validateWord(word: CharSequence): Boolean {
-    return word.isEmpty()
+fun hasWordError(word: CharSequence): Boolean {
+    return word.trim().isBlank()
 }
 
-fun validateTranslation(translation: CharSequence): Boolean {
-    return translation.isEmpty()
+fun hasTranslationError(translation: CharSequence): Boolean {
+    return translation.trim().isBlank()
 }

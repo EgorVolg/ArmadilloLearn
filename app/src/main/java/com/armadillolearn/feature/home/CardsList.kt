@@ -15,19 +15,22 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.armadillolearn.core.ui.components.AddButton
 import com.armadillolearn.core.ui.components.Card
 import com.armadillolearn.core.ui.components.SearchWord
-import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
-fun CardsList(onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit) {
-    val viewModel: AddWordPopUpView = viewModel()
+fun CardsList(
+    viewModel: WordsViewModel,
+    onShowWindow: () -> Unit,
+    showToast: (ValidationResult) -> Unit
+) {
     val items by viewModel.words.collectAsState()
     val context = LocalContext.current
 
@@ -46,7 +49,7 @@ fun CardsList(onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        "Nothing found :(",
+                        stringResource(com.armadillolearn.R.string.nothing_found),
                         style = MaterialTheme.typography.titleLarge,
                         textAlign = TextAlign.Center
                     )

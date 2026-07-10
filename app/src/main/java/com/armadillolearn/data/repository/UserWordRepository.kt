@@ -2,6 +2,8 @@ package com.armadillolearn.data.repository
 
 import android.content.Context
 import android.util.Log
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -63,9 +65,8 @@ private fun saveUserWordsToFile(context: Context, words: List<UserWord>) {
     }
 }
 
-fun getUserWords(context: Context): List<UserWord> {
-    val savedUserWords = loadUserWordsFromFile(context)
-    return savedUserWords
+suspend fun getUserWords(context: Context): List<UserWord> = withContext(Dispatchers.IO) {
+    loadUserWordsFromFile(context)
 }
 
 fun addUserWord(context: Context, word: UserWord): Boolean {

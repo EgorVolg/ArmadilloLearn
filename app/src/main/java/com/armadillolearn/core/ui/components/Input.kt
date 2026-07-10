@@ -34,7 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Text
 import androidx.compose.material3.Text
@@ -42,6 +46,7 @@ import androidx.compose.material3.IconButton
 import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.Accent
 import com.armadillolearn.core.ui.theme.Cactus
+import com.armadillolearn.core.ui.theme.SmallButton
 import com.armadillolearn.core.ui.theme.searchPlaceholder
 
 @Composable
@@ -68,7 +73,7 @@ fun SearchWord(
     OutlinedTextField(
         placeholder = {
             Text(
-                text = "Search word or translation",
+                text = stringResource(R.string.search_hint),
                 style = MaterialTheme.typography.searchPlaceholder,
                 color = Primary
             )
@@ -95,7 +100,7 @@ fun SearchWord(
             Icon(
                 painter = painterResource(id = R.drawable.search_ico),
                 modifier = Modifier.size(24.dp),
-                contentDescription = "Поиск",
+                contentDescription = stringResource(R.string.search),
                 tint = Primary
             )
         },
@@ -106,7 +111,7 @@ fun SearchWord(
                     Icon(
                         painter = painterResource(id = R.drawable.x_ico),
                         modifier = Modifier.size(24.dp),
-                        contentDescription = "Clear",
+                        contentDescription = stringResource(R.string.remove),
                         tint = Primary
                     )
                 }
@@ -115,51 +120,42 @@ fun SearchWord(
     )
 
     if (state.text.isNotEmpty()) {
-        Row(
-        ) {
-            Box(
-                modifier = Modifier
-                    .background(
-                        if (currentFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
-                        RoundedCornerShape(99.dp)
-                    )
-                    .border(1.dp, Accent.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) {
-                        onSearchChanged(state.text.toString(), "Word")
-                    }
+        Row {
+            SmallButton(
+                onClick = { onSearchChanged(state.text.toString(), "Word") },
+                containerColor = if (currentFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
+                borderColor = Accent.copy(alpha = 0.45f),
+                contentColor = Text
             ) {
                 Text(
-                    text = "Word",
-                    style = MaterialTheme.typography.labelSmall,
+                    text = stringResource(R.string.word),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    lineHeight = 12.sp,
+                    letterSpacing = 0.sp,
                     color = Text,
-                    modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip
                 )
             }
 
             Spacer(modifier = Modifier.width(6.dp))
 
-            Box(
-                modifier = Modifier
-                    .background(
-                        if (currentFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
-                        RoundedCornerShape(99.dp)
-                    )
-                    .border(1.dp, Cactus.copy(alpha = 0.45f), RoundedCornerShape(99.dp))
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) {
-                        onSearchChanged(state.text.toString(), "Translation")
-                    }
+            SmallButton(
+                onClick = { onSearchChanged(state.text.toString(), "Translation") },
+                containerColor = if (currentFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
+                borderColor = Cactus.copy(alpha = 0.45f),
+                contentColor = Text
             ) {
                 Text(
-                    text = "Translation",
-                    style = MaterialTheme.typography.labelSmall,
+                    text = stringResource(R.string.translation),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    lineHeight = 12.sp,
+                    letterSpacing = 0.sp,
                     color = Text,
-                    modifier = Modifier.padding(vertical = 7.dp, horizontal = 10.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip
                 )
             }
         }

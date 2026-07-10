@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -38,7 +39,7 @@ fun Toast(result: ValidationResult) {
                     .padding(start = 10.dp)
                     .size(35.dp),
                 painter = painterResource(id = R.drawable.check),
-                contentDescription = "Done successfully",
+                contentDescription = stringResource(R.string.done_successfully),
             )
             Text(result.message, color = Cactus, style = MaterialTheme.typography.titleMedium)
         } else {
@@ -50,7 +51,7 @@ fun Toast(result: ValidationResult) {
                     id = R.drawable.x_ico,
                 ),
                 colorFilter = ColorFilter.tint(ErrorRed),
-                contentDescription = "Error",
+                contentDescription = stringResource(R.string.error),
             )
             Text(
                 result.message, color = ErrorRed, style = MaterialTheme.typography.titleMedium

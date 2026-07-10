@@ -11,11 +11,7 @@ suspend fun fetchSuppliesFromApi(lang: String, word: String): List<Suggestion> {
             Log.d("SuppliesRepository", "Fetching supplies: lang=$lang, word=$word")
             val supplies = SuppliesApiService.fetchSuppliesFromApi(lang, word)
             Log.d("SuppliesRepository", "Supplies result: $supplies")
-            if (supplies == null) {
-                Log.d("SuppliesRepository", "Supplies is null, returning empty")
-                return@withContext emptyList()
-            }
-            listOf(Suggestion(supplies))
+            supplies.map { Suggestion(it) }
         } catch (e: Exception) {
             Log.e("SuppliesRepository", "Error fetching supplies from API", e)
             emptyList()

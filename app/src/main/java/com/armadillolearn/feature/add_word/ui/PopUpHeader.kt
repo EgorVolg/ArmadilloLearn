@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun PopUpHeader(flagId: Int, closeFlagList: () -> Unit) {
@@ -19,7 +20,7 @@ fun PopUpHeader(flagId: Int, closeFlagList: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Add word", style = MaterialTheme.typography.headlineLarge
+                text = stringResource(com.armadillolearn.R.string.add_word), style = MaterialTheme.typography.headlineLarge
             )
 
             LanguageSwitcher(

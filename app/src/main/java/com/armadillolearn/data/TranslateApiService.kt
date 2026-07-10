@@ -15,7 +15,7 @@ object TranslateApiService {
 
     fun fetchTranslationFromApi(lang: String, word: String): List<String>? {
         return try {
-            val url = URL("$BASE_URL&lang=$lang-ru&text=$word")
+            val url = URL("$BASE_URL&lang=ru-$lang&text=$word")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             connection.connectTimeout = 5000

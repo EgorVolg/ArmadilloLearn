@@ -22,13 +22,14 @@ import com.armadillolearn.core.ui.theme.ErrorRed
 import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.Text
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.ui.res.stringResource
+import com.armadillolearn.R
 import com.armadillolearn.data.repository.Suggestion
 
 
 @Composable
 fun WordInput(
     state: TextFieldState,
-    isFocused: Boolean,
     showList: Boolean,
     error: Boolean,
     title: String,
@@ -61,7 +62,7 @@ fun WordInput(
                 modifier = Modifier.padding(
                     start = 14.dp, end = 14.dp, top = 12.dp, bottom = 7.dp
                 ),
-                text = if (error) "Field $title cannot be empty!" else title,
+                text = if (error) stringResource(R.string.field_cannot_be_empty, title) else title,
                 color = if (error) ErrorRed else Primary.copy(alpha = 0.68f),
                 style = MaterialTheme.typography.labelSmall
             )
@@ -89,7 +90,7 @@ fun WordInput(
                 contentPadding = PaddingValues(start = 0.dp),
                 placeholder = {
                     Text(
-                        text = "Enter the $title",
+                        text = stringResource(R.string.enter_the, title),
                         color = Primary.copy(alpha = 0.68f),
                         style = MaterialTheme.typography.titleMedium
                     )

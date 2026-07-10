@@ -5,25 +5,18 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.ValidationResult
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.runtime.LaunchedEffect
 
 @Composable
 fun HomeScreen(
-    onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit
+    viewModel: WordsViewModel,
+    onShowWindow: () -> Unit,
+    showToast: (ValidationResult) -> Unit
 ) {
-    val viewModel: AddWordPopUpView = viewModel()
     val allWords by viewModel.allWords.collectAsState()
-    val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        viewModel.loadWords(context)
-    }
 
     Column(
         modifier = Modifier
@@ -33,7 +26,11 @@ fun HomeScreen(
         if (allWords.isEmpty()) {
             EmptyScreen(onShowWindow)
         } else {
-            CardsList(onShowWindow, showToast)
+            CardsList(
+                viewModel = viewModel,
+                onShowWindow = onShowWindow,
+                showToast = showToast
+            )
         }
     }
 }

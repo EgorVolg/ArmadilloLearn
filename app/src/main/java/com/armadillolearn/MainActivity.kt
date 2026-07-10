@@ -4,57 +4,60 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-
-
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.dp
-import com.armadillolearn.core.ui.components.Header
-import androidx.compose.material3.MaterialTheme
-import com.armadillolearn.core.ui.theme.WordsTheme
-import com.armadillolearn.feature.home.HomeScreen
-import androidx.compose.ui.graphics.toArgb
-import androidx.core.view.WindowCompat
-import androidx.activity.SystemBarStyle
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-
-
-import androidx.compose.ui.graphics.Color
-import com.armadillolearn.core.ui.components.Toast
-
-import androidx.compose.runtime.SideEffect
-import com.armadillolearn.core.ui.theme.Primary
-import com.armadillolearn.feature.add_word.ui.AddWordPopUpScreen
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.core.FastOutSlowInEasing
-
-
-import kotlinx.coroutines.delay
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.armadillolearn.feature.add_word.components.AddWordPopUpView
-import com.armadillolearn.feature.splash_screen.SplashScreen
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.armadillolearn.core.ui.components.Header
+import com.armadillolearn.core.ui.components.Toast
+import com.armadillolearn.core.ui.theme.AlphaOverlay
+import com.armadillolearn.core.ui.theme.AnimationDelayMs
+import com.armadillolearn.core.ui.theme.AnimationFastMs
+import com.armadillolearn.core.ui.theme.AnimationSlowMs
+import com.armadillolearn.core.ui.theme.PaddingCardBottom
+import com.armadillolearn.core.ui.theme.PaddingCardHorizontal
+import com.armadillolearn.core.ui.theme.PaddingScreenHorizontal
+import com.armadillolearn.core.ui.theme.PaddingScreenTop
+import com.armadillolearn.core.ui.theme.PaddingToastTop
+import com.armadillolearn.core.ui.theme.Primary
+import com.armadillolearn.core.ui.theme.SplashDurationMs
+import com.armadillolearn.core.ui.theme.ToastDurationMs
+import com.armadillolearn.core.ui.theme.WordsTheme
+import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.ValidationResult
+import com.armadillolearn.feature.add_word.ui.AddWordPopUpScreen
+import com.armadillolearn.feature.home.HomeScreen
+import com.armadillolearn.feature.splash_screen.SplashScreen
+import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 
@@ -65,11 +68,9 @@ class MainActivity : ComponentActivity() {
         actionBar?.hide()
         setContent {
             val isDarkSystem = isSystemInDarkTheme()
-            val addWordPopUpView: AddWordPopUpView = viewModel()
-            val items by addWordPopUpView.words.collectAsState()
-            val searchQuery by addWordPopUpView.searchQuery.collectAsState()
-            val words by addWordPopUpView.words.collectAsState()
-            val allWords by addWordPopUpView.allWords.collectAsState()
+            val wordsViewModel: WordsViewModel = viewModel()
+            val words by wordsViewModel.words.collectAsState()
+            val searchQuery by wordsViewModel.searchQuery.collectAsState()
 
             var darkTheme by remember {
                 mutableStateOf(isDarkSystem)
@@ -88,19 +89,19 @@ class MainActivity : ComponentActivity() {
             }
 
             LaunchedEffect(Unit) {
-                addWordPopUpView.loadWords(this@MainActivity)
+                wordsViewModel.loadWords(this@MainActivity)
             }
 
             LaunchedEffect(Unit) {
                 if (showSplash) {
-                    delay(1000.milliseconds)
+                    delay(SplashDurationMs.milliseconds)
                     showSplash = false
                 }
             }
 
             LaunchedEffect(toastResult) {
                 if (toastResult != null) {
-                    delay(2400.milliseconds)
+                    delay(ToastDurationMs.milliseconds)
                     toastResult = null
                 }
             }
@@ -149,17 +150,20 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .padding(
-                                        start = 24.dp, end = 24.dp, top = 14.dp
+                                        start = PaddingScreenHorizontal,
+                                        end = PaddingScreenHorizontal,
+                                        top = PaddingScreenTop
                                     )
                             ) {
                                 Header(
-                                    cardCount = items.size,
+                                    cardCount = words.size,
                                     searchQuery = searchQuery.isNotEmpty(),
                                     onThemeToggle = {
                                         darkTheme = !darkTheme
                                     })
 
                                 HomeScreen(
+                                    viewModel = wordsViewModel,
                                     onShowWindow = { onShowWindow() },
                                     showToast = { result -> showToast(result) })
 
@@ -169,7 +173,7 @@ class MainActivity : ComponentActivity() {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .padding(top = 56.dp),
+                                        .padding(top = PaddingToastTop),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
                                     Toast(result)
@@ -179,12 +183,13 @@ class MainActivity : ComponentActivity() {
                             AnimatedVisibility(
                                 visible = show, enter = fadeIn(
                                     animationSpec = tween(
-                                        durationMillis = 300, easing = FastOutSlowInEasing
+                                        durationMillis = AnimationFastMs,
+                                        easing = FastOutSlowInEasing
                                     )
                                 ), exit = fadeOut(
                                     animationSpec = tween(
-                                        durationMillis = 300,
-                                        delayMillis = 400,
+                                        durationMillis = AnimationFastMs,
+                                        delayMillis = AnimationDelayMs,
                                         easing = FastOutSlowInEasing
                                     )
                                 )
@@ -194,7 +199,7 @@ class MainActivity : ComponentActivity() {
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .background(
-                                            Primary.copy(alpha = 0.72f)
+                                            Primary.copy(alpha = AlphaOverlay)
                                         )
                                         .clickable {
                                             onShowWindow()
@@ -206,28 +211,35 @@ class MainActivity : ComponentActivity() {
                                 visible = show, enter = slideInVertically(
                                     initialOffsetY = { fullHeight -> fullHeight },
                                     animationSpec = tween(
-                                        durationMillis = 400, easing = FastOutSlowInEasing
+                                        durationMillis = AnimationSlowMs,
+                                        easing = FastOutSlowInEasing
                                     )
                                 ), exit = slideOutVertically(
-                                    targetOffsetY = { fullHeight -> fullHeight }, animationSpec = tween(
-                                        durationMillis = 400, easing = FastOutSlowInEasing
+                                    targetOffsetY = { fullHeight -> fullHeight },
+                                    animationSpec = tween(
+                                        durationMillis = AnimationSlowMs,
+                                        easing = FastOutSlowInEasing
                                     )
                                 ), modifier = Modifier.align(Alignment.BottomCenter)
                             ) {
                                 Box(
                                     modifier = Modifier
                                         .padding(
-                                            start = 18.dp, end = 18.dp, bottom = 18.dp
+                                            start = PaddingCardHorizontal,
+                                            end = PaddingCardHorizontal,
+                                            bottom = PaddingCardBottom
                                         )
                                         .imePadding()
                                         .clickable(
-                                            indication = null, interactionSource = remember {
+                                            indication = null,
+                                            interactionSource = remember {
                                                 MutableInteractionSource()
                                             }) {}) {
                                     AddWordPopUpScreen(
-                                        viewModel = addWordPopUpView,
+                                        viewModel = wordsViewModel,
                                         onShowWindow = { onShowWindow() },
                                         showToast = { result -> showToast(result) })
+
                                 }
                             }
                         }

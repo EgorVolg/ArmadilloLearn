@@ -16,45 +16,54 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Cards
 import com.armadillolearn.core.ui.theme.Primary
+import com.armadillolearn.core.ui.theme.AlphaIconButton
+import com.armadillolearn.core.ui.theme.PaddingCardTop
+import com.armadillolearn.core.ui.theme.PaddingCardInner
+import com.armadillolearn.core.ui.theme.PaddingIconButton
+import com.armadillolearn.core.ui.theme.RadiusCard
+import com.armadillolearn.core.ui.theme.RadiusIconButton
+import com.armadillolearn.core.ui.theme.SizeIconButton
 import com.armadillolearn.core.ui.theme.wordCardTranslation
 import com.armadillolearn.core.ui.theme.wordCardWord
 import com.armadillolearn.data.repository.UserWord
 import androidx.compose.ui.platform.LocalContext
-import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
 fun Card(
     item: UserWord,
-    viewModel: AddWordPopUpView,
+    viewModel: WordsViewModel,
     showToast: (ValidationResult) -> Unit
 ) {
     val context = LocalContext.current
+    val deleteMessage = stringResource(R.string.word_deleted_successfully, item.words[0])
 
     fun deleteWord() {
         viewModel.deleteWordAndReload(context, item)
         showToast(
             ValidationResult(
                 isValid = true,
-                message = "Word ${item.words[0]} deleted successfully"
+                message = deleteMessage
             )
         )
     }
 
     Row(
         modifier = Modifier
-            .padding(top = 18.dp)
+            .padding(top = PaddingCardTop)
             .fillMaxWidth()
-            .background(Cards, RoundedCornerShape(20.dp)),
+            .background(Cards, RoundedCornerShape(RadiusCard)),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
 
-        Column(modifier = Modifier.padding(16.dp).fillMaxWidth(0.8f)) {
+        Column(modifier = Modifier.padding(PaddingCardInner).fillMaxWidth(0.8f)) {
             Text(
                 text = item.words.joinToString(),
                 style = MaterialTheme.typography.wordCardWord,
@@ -70,15 +79,15 @@ fun Card(
             onClick = {
                 deleteWord()
             }, modifier = Modifier
-                .padding(12.dp)
+                .padding(PaddingIconButton)
                 .background(
-                    Primary.copy(alpha = 0.58f), RoundedCornerShape(4.dp)
+                    Primary.copy(alpha = AlphaIconButton), RoundedCornerShape(RadiusIconButton)
                 )
         ) {
             Icon(
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(SizeIconButton),
                 painter = painterResource(id = R.drawable.remove_ico),
-                contentDescription = "Remove"
+                contentDescription = stringResource(R.string.remove)
             )
         }
     }

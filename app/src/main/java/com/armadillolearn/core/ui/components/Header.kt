@@ -15,11 +15,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
+import com.armadillolearn.core.ui.theme.PaddingHeaderBottom
+import com.armadillolearn.core.ui.theme.SizeHeaderHeight
 
 @Composable
 fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) {
@@ -27,24 +30,24 @@ fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) 
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(bottom = 24.dp),
+            .padding(bottom = PaddingHeaderBottom),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.height(55.dp)) {
+        Column(modifier = Modifier.height(SizeHeaderHeight)) {
             if (!searchQuery) {
                 Text(
-                    text = "Мои слова", style = MaterialTheme.typography.displayMedium
+                    text = stringResource(R.string.my_words), style = MaterialTheme.typography.displayMedium
                 )
 
                 if (cardCount > 0) {
                     Text(
-                        text = "$cardCount карточек", style = MaterialTheme.typography.bodySmall
+                        text = stringResource(R.string.cards_count, cardCount), style = MaterialTheme.typography.bodySmall
                     )
                 }
             } else {
                 Text(
-                    text = "Поиск", style = MaterialTheme.typography.displayMedium
+                    text = stringResource(R.string.search), style = MaterialTheme.typography.displayMedium
                 )
             }
         }
@@ -52,11 +55,11 @@ fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) 
         if (!searchQuery) {
             Image(
                 painter = painterResource(R.drawable.potted_plant),
-                contentDescription = "Toggle theme",
+                contentDescription = stringResource(R.string.toggle_theme),
                 modifier = Modifier.clickable { onThemeToggle() })
         } else {
             Text(
-                text = "$cardCount найдено", style = MaterialTheme.typography.bodySmall
+                text = stringResource(R.string.found_count, cardCount), style = MaterialTheme.typography.bodySmall
             )
         }
     }
