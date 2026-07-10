@@ -1,7 +1,8 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application") version "9.2.1"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.3.0"
-    id("org.jetbrains.kotlin.android") version "2.3.0"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.0"
 }
 
 android {
@@ -20,7 +21,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         val envFile = rootProject.file(".env")
-        val envProps = java.util.Properties()
+        val envProps = Properties()
         if (envFile.exists()) {
             envFile.inputStream().use { envProps.load(it) }
         }
@@ -39,8 +40,8 @@ android {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.06.00"))
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.06.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.06.01"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.06.01"))
 
     // Compose
     implementation("androidx.compose.ui:ui")
@@ -60,8 +61,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
 
     // Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("com.google.code.gson:gson:2.13.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    implementation("com.google.code.gson:gson:2.14.0")
 
     // Tests
     testImplementation("junit:junit:4.13.2")
