@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application") version "9.2.1"
     id("org.jetbrains.kotlin.plugin.compose") version "2.3.0"
+    id("org.jetbrains.kotlin.android") version "2.3.0"
 }
 
 android {
@@ -17,9 +18,19 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val envFile = rootProject.file(".env")
+        val envProps = java.util.Properties()
+        if (envFile.exists()) {
+            envFile.inputStream().use { envProps.load(it) }
+        }
+        buildConfigField("String", "YANDEX_DICT_API_KEY", "\"${envProps.getProperty("YANDEX_DICT_API_KEY", "")}\"")
     }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

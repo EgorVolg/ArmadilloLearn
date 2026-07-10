@@ -1,5 +1,6 @@
 package com.armadillolearn.data
 
+import com.armadillolearn.BuildConfig
 import com.google.gson.stream.JsonReader
 import java.io.StringReader
 import java.io.BufferedReader
@@ -8,9 +9,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 object TranslateApiService {
-    private const val key =
-        "dict.1.1.20260710T172703Z.b99fd3467e84b251.4fe311c5cbafbccd0ffd74f351f75a1e17656277"
-    private const val BASE_URL =
+    private val key = BuildConfig.YANDEX_DICT_API_KEY
+    private val BASE_URL get() =
         "https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=$key"
 
     fun fetchTranslationFromApi(lang: String, word: String): List<String>? {
