@@ -2,17 +2,12 @@ package com.armadillolearn.core.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.paddingFrom
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,11 +17,10 @@ import androidx.compose.ui.unit.dp
 import com.armadillolearn.core.ui.theme.Text
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.alpha
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Cactus
 import com.armadillolearn.core.ui.theme.ErrorRed
-import com.armadillolearn.feature.add_word.ValidationResult
+import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
 fun Toast(result: ValidationResult) {

@@ -1,4 +1,4 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

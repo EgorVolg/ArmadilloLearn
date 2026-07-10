@@ -24,8 +24,8 @@ import com.armadillolearn.core.ui.theme.wordCardTranslation
 import com.armadillolearn.core.ui.theme.wordCardWord
 import com.armadillolearn.data.repository.UserWord
 import androidx.compose.ui.platform.LocalContext
-import com.armadillolearn.feature.add_word.AddWordPopUpView
-import com.armadillolearn.feature.add_word.ValidationResult
+import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
 fun Card(

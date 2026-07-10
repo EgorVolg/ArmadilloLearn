@@ -1,4 +1,4 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,14 +18,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Accent
-import androidx.compose.ui.draw.clip
-import androidx.compose.material3.Icon
-import androidx.compose.foundation.layout.offset
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-
 
 @Composable
 fun LanguageSwitcher(closeFlagList: () -> Unit, flagId: Int) {

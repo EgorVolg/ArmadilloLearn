@@ -1,4 +1,4 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -37,6 +37,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.collectAsState
 import com.armadillolearn.R
+import com.armadillolearn.data.repository.Suggestion
+import com.armadillolearn.data.repository.fetchTranslateFromApi
+import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.ValidationResult
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
+
+private fun mapToApiLanguage(flagCode: String): String? {
+    return when (flagCode) {
+        "gb" -> "en"
+        "it" -> "it"
+        "bg" -> "bg"
+        else -> null
+    }
+}
 
 @Composable
 fun AddWordPopUpScreen(
@@ -45,19 +62,25 @@ fun AddWordPopUpScreen(
     var offsetY by remember { mutableFloatStateOf(0f) }
     var isWordFocused by remember { mutableStateOf(false) }
     var isTranslationFocused by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     val wordError by viewModel.wordError.collectAsState()
     val translationError by viewModel.translationError.collectAsState()
-    val flagState by viewModel.flagState.collectAsState()
 
-    val context = LocalContext.current
+    val flagState by viewModel.flagState.collectAsState()
+    val apiLanguage =
+        remember(viewModel.flagState.value) { mapToApiLanguage(viewModel.flagState.value) }
     val flagId = context.resources.getIdentifier(flagState, "drawable", context.packageName)
         .takeIf { it != 0 } ?: R.drawable.gb
     val showFlagList = remember { mutableStateOf(false) }
+
     val wordState = rememberTextFieldState()
     val translationState = rememberTextFieldState()
+    val translationVariants = remember { mutableStateOf(emptyList<Suggestion>()) }
+
     val showWordsList = remember { mutableStateOf(false) }
     val showTranslationList = remember { mutableStateOf(false) }
+
 
     fun closeFlagList() {
         showFlagList.value = !showFlagList.value
@@ -95,12 +118,28 @@ fun AddWordPopUpScreen(
     LaunchedEffect(Unit) {
         snapshotFlow {
             Pair(
-                translationState.text.toString(),
-                isTranslationFocused
+                translationState.text.toString(), isTranslationFocused
             )
         }.collect { (text, focused) ->
             showTranslationList.value = text.isNotEmpty() && focused
         }
+    }
+
+    LaunchedEffect(
+        apiLanguage
+    ) {
+        snapshotFlow { wordState.text.toString() }.map { it.trim() }.distinctUntilChanged()
+            .filter { it.isNotEmpty() }.collect { i ->
+                delay(300L)
+
+                if (apiLanguage != null) {
+                    translationVariants.value =
+                        fetchTranslateFromApi(apiLanguage, wordState.text.toString())
+
+                } else {
+                    translationVariants.value = emptyList()
+                }
+            }
     }
 
     Box(
@@ -151,21 +190,21 @@ fun AddWordPopUpScreen(
             WordInput(
                 title = "Word",
                 state = wordState,
-                showList = showWordsList.value,
+                showList = false,
                 error = wordError,
                 isFocused = isWordFocused,
                 onFocusChange = ::onFocusChangeWord,
-                language = "ru"
+                wordList = emptyList()
             )
 
             WordInput(
                 title = "Translation",
                 state = translationState,
-                showList = showTranslationList.value,
+                showList = showTranslationList.value && translationState.text.toString().isNotEmpty(),
                 error = translationError,
                 isFocused = isTranslationFocused,
                 onFocusChange = ::onFocusChangeTranslation,
-                language = viewModel.flagState.value
+                wordList = translationVariants.value
             )
 
             Button(
@@ -177,7 +216,6 @@ fun AddWordPopUpScreen(
                     modifier = Modifier.padding(vertical = 7.dp),
                     style = MaterialTheme.typography.labelLarge
                 )
-
             }
         }
 
@@ -189,8 +227,7 @@ fun AddWordPopUpScreen(
                     .padding(top = 65.dp, end = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-
-                ) {
+            ) {
                 Spacer(
                     modifier = Modifier
                         .padding(top = 8.dp)

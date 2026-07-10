@@ -1,6 +1,5 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.ui
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,13 +13,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.armadillolearn.R
-
-enum class Flags(val code: String, @DrawableRes val iconRes: Int) {
-    GB("gb", R.drawable.gb),
-    IT("it", R.drawable.it),
-    BG("bg", R.drawable.bg);
-}
+import com.armadillolearn.feature.add_word.components.Flags
 
 @Composable
 fun FlagsList(

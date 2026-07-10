@@ -1,4 +1,4 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.components
 
 fun validateWord(word: CharSequence): Boolean {
     return word.isEmpty()

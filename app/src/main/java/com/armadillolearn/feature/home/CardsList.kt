@@ -22,8 +22,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.armadillolearn.core.ui.components.AddButton
 import com.armadillolearn.core.ui.components.Card
 import com.armadillolearn.core.ui.components.SearchWord
-import com.armadillolearn.feature.add_word.AddWordPopUpView
-import com.armadillolearn.feature.add_word.ValidationResult
+import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
 fun CardsList(onShowWindow: () -> Unit, showToast: (ValidationResult) -> Unit) {

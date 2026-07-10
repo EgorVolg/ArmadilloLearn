@@ -1,4 +1,4 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,11 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.Text
-import com.armadillolearn.data.repository.WordFromDictionary
+import com.armadillolearn.data.repository.Suggestion
 
 @Composable
-fun SupplyWordsList(
-    word: List<WordFromDictionary>
+fun SuppliesList(
+    word: List<Suggestion>
 ) {
     LazyColumn(
         modifier = Modifier

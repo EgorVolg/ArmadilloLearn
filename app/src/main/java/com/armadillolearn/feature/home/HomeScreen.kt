@@ -8,8 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.armadillolearn.feature.add_word.AddWordPopUpView
-import com.armadillolearn.feature.add_word.ValidationResult
+import com.armadillolearn.feature.add_word.components.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.ValidationResult
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 

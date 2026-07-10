@@ -36,7 +36,7 @@ import com.armadillolearn.core.ui.components.Toast
 
 import androidx.compose.runtime.SideEffect
 import com.armadillolearn.core.ui.theme.Primary
-import com.armadillolearn.feature.add_word.AddWordPopUpScreen
+import com.armadillolearn.feature.add_word.ui.AddWordPopUpScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
@@ -48,13 +48,13 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 
 import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.armadillolearn.feature.add_word.AddWordPopUpView
+import com.armadillolearn.feature.add_word.components.AddWordPopUpView
 import com.armadillolearn.feature.splash_screen.SplashScreen
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.armadillolearn.feature.add_word.ValidationResult
+import com.armadillolearn.feature.add_word.components.ValidationResult
 import kotlin.time.Duration.Companion.milliseconds
 
 

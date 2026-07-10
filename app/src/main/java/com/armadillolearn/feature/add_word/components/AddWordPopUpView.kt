@@ -1,21 +1,16 @@
-package com.armadillolearn.feature.add_word
+package com.armadillolearn.feature.add_word.components
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.armadillolearn.data.repository.UserWord
-import com.armadillolearn.data.repository.WordFromDictionary
+import com.armadillolearn.data.repository.addUserWord
+import com.armadillolearn.data.repository.deleteUserWord
 import com.armadillolearn.data.repository.getUserWords
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
-import com.armadillolearn.data.repository.addUserWord
-import com.armadillolearn.data.repository.deleteUserWord
-import com.armadillolearn.data.repository.fetchWordFromApi
-
-
 
 class AddWordPopUpView : ViewModel() {
     private val _allWords = MutableStateFlow<List<UserWord>>(emptyList())
@@ -79,18 +74,6 @@ class AddWordPopUpView : ViewModel() {
             deleteUserWord(context, word.id)
             loadWords(context)
         }
-    }
-
-    private var lastFetchTime = 0L
-    private val throttleInterval = 300L
-
-    suspend fun fetchFromApi(lang: String, word: String): List<WordFromDictionary> {
-        val now = System.currentTimeMillis()
-        if (now - lastFetchTime < throttleInterval) {
-            return emptyList()
-        }
-        lastFetchTime = now
-        return fetchWordFromApi(lang, word)
     }
 
     fun validate(word: String, translation: String) {
