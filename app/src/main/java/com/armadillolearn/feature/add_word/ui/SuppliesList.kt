@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,27 +21,36 @@ import com.armadillolearn.data.repository.Suggestion
 
 @Composable
 fun SuppliesList(
-    word: List<Suggestion>,
-    onClick: (String) -> Unit
+    words: List<Suggestion>, onClick: (String) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(0.5f)
+            .heightIn(max = 200.dp)
             .background(
                 Text, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
             )
             .padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(word) { item ->
-            Text(
-                modifier = Modifier.clickable {
-                    onClick(item.word)
-                },
-                text = item.word,
-                color = Primary.copy(alpha = 0.68f),
-                style = MaterialTheme.typography.titleMedium
-            )
+        if (words.isEmpty()) {
+            item {
+                Text(
+                    text = "No suggestions",
+                    color = Primary.copy(alpha = 0.68f),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        } else {
+            items(words) { item ->
+                Text(
+                    modifier = Modifier.clickable {
+                        onClick(item.word)
+                    },
+                    text = item.word,
+                    color = Primary.copy(alpha = 0.68f),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
         }
     }
 }
