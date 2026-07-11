@@ -14,6 +14,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -34,8 +35,13 @@ fun WordInput(
     error: Boolean,
     title: String,
     onFocusChange: (Boolean) -> Unit,
-    wordList: List<Suggestion>
+    wordList: List<Suggestion>,
+    onWordSelected: (String) -> Unit
 ) {
+    fun handleWordSelected(word: String) {
+        onWordSelected(word)
+    }
+
     Column {
         Column(
             modifier = Modifier
@@ -52,8 +58,8 @@ fun WordInput(
                     Text, RoundedCornerShape(
                         topStart = 24.dp,
                         topEnd = 24.dp,
-                        bottomStart = if (!showList ) 24.dp else 0.dp,
-                        bottomEnd = if (!showList ) 24.dp else 0.dp
+                        bottomStart = if (!showList) 24.dp else 0.dp,
+                        bottomEnd = if (!showList) 24.dp else 0.dp
                     )
                 ),
             verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -84,8 +90,8 @@ fun WordInput(
                 shape = RoundedCornerShape(
                     topStart = 0.dp,
                     topEnd = 0.dp,
-                    bottomStart = if (!showList ) 24.dp else 0.dp,
-                    bottomEnd = if (!showList ) 24.dp else 0.dp
+                    bottomStart = if (!showList) 24.dp else 0.dp,
+                    bottomEnd = if (!showList) 24.dp else 0.dp
                 ),
                 contentPadding = PaddingValues(start = 0.dp),
                 placeholder = {
@@ -98,7 +104,7 @@ fun WordInput(
         }
 
         if (showList) {
-            SuppliesList(wordList)
+            SuppliesList(wordList, onClick = ::handleWordSelected)
         }
     }
 }

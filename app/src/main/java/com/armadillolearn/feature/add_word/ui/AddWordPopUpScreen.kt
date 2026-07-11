@@ -1,5 +1,6 @@
 package com.armadillolearn.feature.add_word.ui
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -102,7 +103,6 @@ fun AddWordPopUpScreen(
     val showWordsList = remember { mutableStateOf(false) }
     val showTranslationList = remember { mutableStateOf(false) }
 
-
     fun closeFlagList() {
         showFlagList.value = !showFlagList.value
     }
@@ -120,6 +120,24 @@ fun AddWordPopUpScreen(
         isTranslationFocused = isFocused
     }
 
+    fun onWordSelected(word: String) {
+        if (isWordFocused) {
+            wordState.edit {
+                replace(0, length, word)
+            }
+            showWordsList.value = false
+        } else if (isTranslationFocused) {
+            translationState.edit {
+                if (translationState.text.isNotEmpty()) {
+                    append(", $word")
+                } else {
+                    replace(0, length, word)
+                }
+            }
+        }
+    }
+
+
     fun saveResult() {
         viewModel.save(
             context = context,
@@ -131,7 +149,11 @@ fun AddWordPopUpScreen(
     }
 
     LaunchedEffect(Unit) {
-        snapshotFlow { Pair(wordState.text.toString(), isWordFocused) }.collect { (text, focused) ->
+        snapshotFlow {
+            Pair(
+                wordState.text.toString(), isWordFocused
+            )
+        }.collect { (text, focused) ->
             showWordsList.value = text.isNotEmpty() && focused
         }
     }
@@ -228,17 +250,18 @@ fun AddWordPopUpScreen(
                 showList = showWordsList.value && wordState.text.toString().isNotEmpty(),
                 error = wordError,
                 onFocusChange = ::onFocusChangeWord,
-                wordList = wordVariants.value
+                wordList = wordVariants.value,
+                onWordSelected = ::onWordSelected
             )
 
             WordInput(
                 title = stringResource(R.string.translation),
                 state = translationState,
-                showList = showTranslationList.value && translationState.text.toString()
-                    .isNotEmpty(),
+                showList = isTranslationFocused,
                 error = translationError,
                 onFocusChange = ::onFocusChangeTranslation,
-                wordList = translationVariants.value
+                wordList = translationVariants.value,
+                onWordSelected = ::onWordSelected
             )
 
             Button(

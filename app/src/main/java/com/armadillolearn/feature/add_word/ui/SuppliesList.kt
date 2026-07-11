@@ -20,7 +20,8 @@ import com.armadillolearn.data.repository.Suggestion
 
 @Composable
 fun SuppliesList(
-    word: List<Suggestion>
+    word: List<Suggestion>,
+    onClick: (String) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
@@ -34,7 +35,7 @@ fun SuppliesList(
         items(word) { item ->
             Text(
                 modifier = Modifier.clickable {
-                    // TODO: handle word suggestion click
+                    onClick(item.word)
                 },
                 text = item.word,
                 color = Primary.copy(alpha = 0.68f),
