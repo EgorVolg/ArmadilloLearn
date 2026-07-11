@@ -30,9 +30,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.armadillolearn.R
@@ -102,6 +106,8 @@ fun AddWordPopUpScreen(
     val translationState = rememberTextFieldState()
     val translationVariants = remember { mutableStateOf(emptyList<Suggestion>()) }
     val coroutineScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
+    val translationFocusRequester = remember { FocusRequester() }
 
     val showWordsList = remember { mutableStateOf(false) }
     val showTranslationList = remember { mutableStateOf(false) }
@@ -262,17 +268,28 @@ fun AddWordPopUpScreen(
                 error = wordError,
                 onFocusChange = ::onFocusChangeWord,
                 wordList = wordVariants.value,
-                onWordSelected = ::onWordSelected
+                onWordSelected = ::onWordSelected,
+                flag = "ru",
+                imeAction = ImeAction.Next,
+                onImeAction = {
+                    translationFocusRequester.requestFocus()
+                }
             )
 
             WordInput(
+                modifier = Modifier.focusRequester(translationFocusRequester),
                 title = stringResource(R.string.translation),
                 state = translationState,
                 showList = isTranslationFocused,
                 error = translationError,
                 onFocusChange = ::onFocusChangeTranslation,
                 wordList = translationVariants.value,
-                onWordSelected = ::onWordSelected
+                onWordSelected = ::onWordSelected,
+                flag = flagState,
+                imeAction = ImeAction.Done,
+                onImeAction = {
+                    focusManager.clearFocus()
+                }
             )
 
             Button(
