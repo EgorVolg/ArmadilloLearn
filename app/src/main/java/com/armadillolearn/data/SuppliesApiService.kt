@@ -40,7 +40,9 @@ object SuppliesApiService {
             val jsonArray = JSONArray(json)
             if (jsonArray.length() > 1) {
                 val suggestions = jsonArray.getJSONArray(1)
-                (0 until suggestions.length()).map { suggestions.getString(it) }
+                (0 until suggestions.length())
+                    .map { suggestions.getString(it) }
+                    .filter { !containsBanWord(it) }
             } else {
                 emptyList()
             }
