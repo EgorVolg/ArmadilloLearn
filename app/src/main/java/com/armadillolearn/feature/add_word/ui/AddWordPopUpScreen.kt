@@ -58,6 +58,7 @@ import com.armadillolearn.core.ui.theme.SizeSpacerHeight
 import com.armadillolearn.core.ui.theme.SizeSpacerWidth
 import com.armadillolearn.core.ui.theme.Text
 import com.armadillolearn.data.repository.Suggestion
+import com.armadillolearn.data.repository.fetchSuppliesFromApi
 import com.armadillolearn.data.repository.fetchTranslateFromApi
 import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.Flags
@@ -89,8 +90,7 @@ fun AddWordPopUpScreen(
     val translationError by viewModel.translationError.collectAsState()
 
     val flagState by viewModel.flagState.collectAsState()
-    val apiLanguage =
-        remember(viewModel.flagState) { mapToApiLanguage(viewModel.flagState.value) }
+    val apiLanguage = remember(viewModel.flagState) { mapToApiLanguage(viewModel.flagState.value) }
     val flagId = Flags.entries.find { it.code == flagState }?.iconRes ?: R.drawable.gb
     val showFlagList = remember { mutableStateOf(false) }
 
@@ -144,6 +144,19 @@ fun AddWordPopUpScreen(
         }.collect { (text, focused) ->
             showTranslationList.value = text.isNotEmpty() && focused
         }
+    }
+
+
+    LaunchedEffect(Unit) {
+        val lang = "ru"
+        snapshotFlow { wordState.text.toString() }.map { it.trim() }.distinctUntilChanged()
+            .debounce(timeoutMillis = DebounceDelayMs).collectLatest { text ->
+                wordVariants.value = try {
+                    fetchSuppliesFromApi(lang, text)
+                } catch (e: Exception) {
+                    emptyList()
+                }
+            }
     }
 
     LaunchedEffect(
@@ -212,7 +225,7 @@ fun AddWordPopUpScreen(
             WordInput(
                 title = stringResource(R.string.word),
                 state = wordState,
-                showList = false,
+                showList = showWordsList.value && wordState.text.toString().isNotEmpty(),
                 error = wordError,
                 onFocusChange = ::onFocusChangeWord,
                 wordList = wordVariants.value
