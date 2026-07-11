@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -64,6 +65,7 @@ import com.armadillolearn.data.repository.fetchTranslateFromApi
 import com.armadillolearn.feature.add_word.components.WordsViewModel
 import com.armadillolearn.feature.add_word.components.Flags
 import com.armadillolearn.feature.add_word.components.ValidationResult
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -99,17 +101,26 @@ fun AddWordPopUpScreen(
     val wordVariants = remember { mutableStateOf(emptyList<Suggestion>()) }
     val translationState = rememberTextFieldState()
     val translationVariants = remember { mutableStateOf(emptyList<Suggestion>()) }
+    val coroutineScope = rememberCoroutineScope()
 
     val showWordsList = remember { mutableStateOf(false) }
     val showTranslationList = remember { mutableStateOf(false) }
 
-    fun closeFlagList() {
+    fun toggleFlagList() {
         showFlagList.value = !showFlagList.value
     }
 
     fun onFlagSelected(flag: String) {
         viewModel.flagState.value = flag
-        closeFlagList()
+        val lang = mapToApiLanguage(flag)
+        coroutineScope.launch {
+            translationVariants.value = if (lang == null) emptyList()
+            else fetchTranslateFromApi(
+                lang = lang,
+                word = wordState.text.toString()
+            )
+        }
+        showFlagList.value = false
     }
 
     fun onFocusChangeWord(isFocused: Boolean) {
@@ -242,7 +253,7 @@ fun AddWordPopUpScreen(
             }
 
             PopUpHeader(
-                flagId = flagId, closeFlagList = { closeFlagList() })
+                flagId = flagId, closeFlagList = { toggleFlagList() })
 
             WordInput(
                 title = stringResource(R.string.word),
