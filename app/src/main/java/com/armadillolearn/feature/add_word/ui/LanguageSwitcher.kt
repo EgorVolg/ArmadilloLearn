@@ -1,10 +1,12 @@
 package com.armadillolearn.feature.add_word.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,9 +21,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
 import com.armadillolearn.core.ui.theme.Accent
+import com.armadillolearn.core.ui.theme.Primary
+import com.armadillolearn.feature.add_word.components.getFlagId
 
 @Composable
-fun LanguageSwitcher(closeFlagList: () -> Unit, flagId: Int) {
+fun LanguageSwitcher(
+    closeFlagList: () -> Unit,
+    originalLanguage: Int,
+    translationLanguage: Int
+) {
     Box(
         modifier = Modifier
             .width(50.dp)
@@ -35,7 +43,7 @@ fun LanguageSwitcher(closeFlagList: () -> Unit, flagId: Int) {
                 .size(24.dp)
                 .offset(x = 8.dp)
                 .clip(RoundedCornerShape(100.dp)),
-            painter = painterResource(id = R.drawable.ru),
+            painter = painterResource(id = originalLanguage),
             contentDescription = stringResource(com.armadillolearn.R.string.flag),
             tint = Color.Unspecified
         )
@@ -45,7 +53,7 @@ fun LanguageSwitcher(closeFlagList: () -> Unit, flagId: Int) {
                 .size(24.dp)
                 .offset(x = (-8).dp)
                 .clip(RoundedCornerShape(100.dp)),
-            painter = painterResource(id = flagId),
+            painter = painterResource(id = translationLanguage),
             contentDescription = stringResource(com.armadillolearn.R.string.flag),
             tint = Color.Unspecified
         )

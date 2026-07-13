@@ -1,5 +1,6 @@
 package com.armadillolearn.data
 
+import android.util.Log
 import com.armadillolearn.BuildConfig
 import com.google.gson.stream.JsonReader
 import java.io.StringReader
@@ -13,9 +14,11 @@ object TranslateApiService {
     private val BASE_URL get() =
         "https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=$key"
 
-    fun fetchTranslationFromApi(lang: String, word: String): List<String>? {
+    fun fetchTranslationFromApi(original: String, translation: String, word: String): List<String>? {
+        Log.d("CAT", "Word variants: ${word}, ${original}, ${translation}")
+
         return try {
-            val url = URL("$BASE_URL&lang=ru-$lang&text=$word")
+            val url = URL("$BASE_URL&lang=$original-$translation&text=$word")
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             connection.connectTimeout = 5000

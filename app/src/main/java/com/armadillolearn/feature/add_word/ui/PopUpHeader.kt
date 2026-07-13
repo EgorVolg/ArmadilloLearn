@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
 @Composable
-fun PopUpHeader(flagId: Int, closeFlagList: () -> Unit) {
+fun PopUpHeader(originalLanguage: Int, translationLanguage: Int, closeFlagList: () -> Unit) {
     Column {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -20,11 +20,14 @@ fun PopUpHeader(flagId: Int, closeFlagList: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = stringResource(com.armadillolearn.R.string.add_word), style = MaterialTheme.typography.headlineLarge
+                text = stringResource(com.armadillolearn.R.string.add_word),
+                style = MaterialTheme.typography.headlineLarge
             )
 
             LanguageSwitcher(
-                closeFlagList = { closeFlagList() }, flagId = flagId
+                closeFlagList = { closeFlagList() },
+                originalLanguage,
+                translationLanguage
             )
         }
     }

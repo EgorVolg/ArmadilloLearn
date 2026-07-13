@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import com.armadillolearn.R
 import com.armadillolearn.data.repository.Suggestion
 import com.armadillolearn.feature.add_word.components.Flags
+import com.armadillolearn.feature.add_word.components.getFlagId
 
 
 @Composable
@@ -45,15 +46,13 @@ fun WordInput(
     onFocusChange: (Boolean) -> Unit,
     wordList: List<Suggestion>,
     onWordSelected: (String) -> Unit,
-    flag: String,
+    flag: Int,
     imeAction: ImeAction = ImeAction.Next,
     onImeAction: () -> Unit = {}
 ) {
     fun handleWordSelected(word: String) {
         onWordSelected(word)
     }
-
-    val flagIconRes = Flags.entries.find { it.code == flag }?.iconRes ?: R.drawable.ru
 
     Column(modifier = modifier) {
         Column(
@@ -87,7 +86,7 @@ fun WordInput(
 
                 Image(
                     modifier = Modifier.height(10.dp),
-                    painter = painterResource(id = flagIconRes),
+                    painter = painterResource(id = flag),
                     contentDescription = "Arrow down"
                 )
 

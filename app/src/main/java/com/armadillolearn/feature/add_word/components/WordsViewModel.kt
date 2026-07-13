@@ -23,7 +23,8 @@ class WordsViewModel : ViewModel() {
     val wordError = MutableStateFlow(false)
     val translationError = MutableStateFlow(false)
     val hasAttemptedSave = MutableStateFlow(false)
-    val flagState = MutableStateFlow("gb")
+    val originLang = MutableStateFlow("ru")
+    val translationLang = MutableStateFlow("en")
 
     fun loadWords(context: Context) {
         viewModelScope.launch {

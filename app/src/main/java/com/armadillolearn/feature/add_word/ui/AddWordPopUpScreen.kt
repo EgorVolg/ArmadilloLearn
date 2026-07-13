@@ -67,22 +67,14 @@ import com.armadillolearn.data.repository.Suggestion
 import com.armadillolearn.data.repository.fetchSuppliesFromApi
 import com.armadillolearn.data.repository.fetchTranslateFromApi
 import com.armadillolearn.feature.add_word.components.WordsViewModel
-import com.armadillolearn.feature.add_word.components.Flags
 import com.armadillolearn.feature.add_word.components.ValidationResult
+import com.armadillolearn.feature.add_word.components.getFlagId
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-
-private fun mapToApiLanguage(flagCode: String): String? {
-    return when (flagCode) {
-        "gb" -> "en"
-        "it" -> "it"
-        "bg" -> "bg"
-        else -> null
-    }
-}
+import androidx.compose.runtime.mutableIntStateOf
 
 @Composable
 fun AddWordPopUpScreen(
@@ -92,15 +84,16 @@ fun AddWordPopUpScreen(
     var isWordFocused by remember { mutableStateOf(false) }
     var isTranslationFocused by remember { mutableStateOf(false) }
     val context = LocalContext.current
-
     val wordError by viewModel.wordError.collectAsState()
     val translationError by viewModel.translationError.collectAsState()
 
-    val flagState by viewModel.flagState.collectAsState()
-    val apiLanguage = remember(viewModel.flagState) { mapToApiLanguage(viewModel.flagState.value) }
-    val flagId = Flags.entries.find { it.code == flagState }?.iconRes ?: R.drawable.gb
-    val showFlagList = remember { mutableStateOf(false) }
+    val originalLanguage = remember { mutableStateOf(viewModel.originLang.value) }
+    val translationLanguage = remember { mutableStateOf(viewModel.translationLang.value) }
 
+    val originalFlagId = getFlagId(originalLanguage.value)
+    val translationFlagId = getFlagId(translationLanguage.value)
+
+    val showFlagList = remember { mutableStateOf(false) }
     val wordState = rememberTextFieldState()
     val wordVariants = remember { mutableStateOf(emptyList<Suggestion>()) }
     val translationState = rememberTextFieldState()
@@ -108,23 +101,22 @@ fun AddWordPopUpScreen(
     val coroutineScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val translationFocusRequester = remember { FocusRequester() }
-
     val showWordsList = remember { mutableStateOf(false) }
-    val showTranslationList = remember { mutableStateOf(false) }
 
     fun toggleFlagList() {
         showFlagList.value = !showFlagList.value
     }
 
     fun onFlagSelected(flag: String) {
-        viewModel.flagState.value = flag
-        val lang = mapToApiLanguage(flag)
+        translationLanguage.value = flag
+
         coroutineScope.launch {
-            translationVariants.value = if (lang == null) emptyList()
-            else fetchTranslateFromApi(
-                lang = lang,
-                word = wordState.text.toString()
-            )
+            val word = wordState.text.toString()
+            if (word.isNotEmpty()) {
+                translationVariants.value = fetchTranslateFromApi(
+                    originalLanguage.value, translationLanguage.value, word = word
+                )
+            }
         }
         showFlagList.value = false
     }
@@ -175,38 +167,23 @@ fun AddWordPopUpScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
-        snapshotFlow {
-            Pair(
-                translationState.text.toString(), isTranslationFocused
-            )
-        }.collect { (text, focused) ->
-            showTranslationList.value = text.isNotEmpty() && focused
-        }
-    }
-
-
-    LaunchedEffect(Unit) {
-        val lang = "ru"
+    LaunchedEffect(originalLanguage.value, translationLanguage.value) {
         snapshotFlow { wordState.text.toString() }.map { it.trim() }.distinctUntilChanged()
             .debounce(timeoutMillis = DebounceDelayMs).collectLatest { text ->
+
                 wordVariants.value = try {
-                    fetchSuppliesFromApi(lang, text)
+                    fetchSuppliesFromApi(
+                        originalLanguage.value, text
+                    )
                 } catch (e: Exception) {
                     emptyList()
                 }
-            }
-    }
-
-    LaunchedEffect(
-        apiLanguage
-    ) {
-        snapshotFlow { wordState.text.toString() }.map { it.trim() }.distinctUntilChanged()
-            .debounce(timeoutMillis = DebounceDelayMs).collectLatest { text ->
-
-                translationVariants.value = if (apiLanguage == null) emptyList()
-                else try {
-                    fetchTranslateFromApi(apiLanguage, text)
+                translationVariants.value = try {
+                    fetchTranslateFromApi(
+                        original = originalLanguage.value,
+                        translation = translationLanguage.value,
+                        word = text
+                    )
                 } catch (e: Exception) {
                     emptyList()
                 }
@@ -259,7 +236,7 @@ fun AddWordPopUpScreen(
             }
 
             PopUpHeader(
-                flagId = flagId, closeFlagList = { toggleFlagList() })
+                originalFlagId, translationFlagId, closeFlagList = { toggleFlagList() })
 
             WordInput(
                 title = stringResource(R.string.word),
@@ -269,28 +246,26 @@ fun AddWordPopUpScreen(
                 onFocusChange = ::onFocusChangeWord,
                 wordList = wordVariants.value,
                 onWordSelected = ::onWordSelected,
-                flag = "ru",
+                flag = originalFlagId,
                 imeAction = ImeAction.Next,
                 onImeAction = {
                     translationFocusRequester.requestFocus()
-                }
-            )
+                })
 
             WordInput(
                 modifier = Modifier.focusRequester(translationFocusRequester),
                 title = stringResource(R.string.translation),
                 state = translationState,
-                showList = isTranslationFocused,
+                showList = isTranslationFocused && translationVariants.value.isNotEmpty(),
                 error = translationError,
                 onFocusChange = ::onFocusChangeTranslation,
                 wordList = translationVariants.value,
                 onWordSelected = ::onWordSelected,
-                flag = flagState,
+                flag = translationFlagId,
                 imeAction = ImeAction.Done,
                 onImeAction = {
                     focusManager.clearFocus()
-                }
-            )
+                })
 
             Button(
                 modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(
