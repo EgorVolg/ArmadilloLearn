@@ -25,4 +25,7 @@
     <string name="could_not_save_word">Couldn\'t save the word, try again</string>
     <string name="flag">Flag</string>
     <string name="clear">Clear</string>
+    <string name="app_widget_name">Armadillo Learn Widget</string>
+    <string name="app_widget_description">Armadillo Learn Widget Description</string>
+    <string name="widget_preview">Widget Preview</string>
 </resources>

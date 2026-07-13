@@ -4,23 +4,72 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:allowBackup="true"
-        android:label="Armadillo Learn"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.ArmadilloLearn">
+            android:allowBackup="true"
+            android:label="Armadillo Learn"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:supportsRtl="true"
+            android:theme="@style/Theme.ArmadilloLearn">
 
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@style/Theme.ArmadilloLearn">
+                android:name=".MainActivity"
+                android:exported="true"
+                android:theme="@style/Theme.ArmadilloLearn">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
+        <receiver
+                android:name=".feature.widgets.Small2x1WidgetReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/widget_small_2x1" />
+        </receiver>
+        <receiver
+                android:name=".feature.widgets.Medium3x2WidgetReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/widget_medium_3x2" />
+        </receiver>
+        <receiver
+                android:name=".feature.widgets.Large4x2WidgetReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/widget_large_4x2" />
+        </receiver>
+        <receiver
+                android:name=".feature.widgets.Large4x3WidgetReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/widget_large_4x3" />
+        </receiver>
+        <receiver
+                android:name=".feature.widgets.Full4x4WidgetReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/widget_full_4x4" />
+        </receiver>
     </application>
 
 </manifest>

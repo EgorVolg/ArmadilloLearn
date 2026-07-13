@@ -133,19 +133,14 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background
                 ) {
-
                     if (showSplash) {
-
                         SplashScreen()
-
                     } else {
-
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .navigationBarsPadding()
                         ) {
-
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
@@ -231,15 +226,13 @@ class MainActivity : ComponentActivity() {
                                         )
                                         .imePadding()
                                         .clickable(
-                                            indication = null,
-                                            interactionSource = remember {
+                                            indication = null, interactionSource = remember {
                                                 MutableInteractionSource()
                                             }) {}) {
                                     AddWordPopUpScreen(
                                         viewModel = wordsViewModel,
                                         onShowWindow = { onShowWindow() },
                                         showToast = { result -> showToast(result) })
-
                                 }
                             }
                         }
