@@ -176,11 +176,16 @@ fun AddWordPopUpScreen(
         }
     }
 
+
     fun saveResult() {
+        val isOriginalRussian = originalLanguage.value == "ru"
+        val wordToSave = if (isOriginalRussian) wordState.text.toString() else translationState.text.toString()
+        val translationToSave = if (isOriginalRussian) translationState.text.toString() else wordState.text.toString()
+
         viewModel.save(
             context = context,
-            wordText = wordState.text.toString(),
-            translationText = translationState.text.toString(),
+            wordText = wordToSave,
+            translationText = translationToSave,
             onSuccess = { onShowWindow() },
             showToast = showToast
         )
@@ -200,7 +205,8 @@ fun AddWordPopUpScreen(
         snapshotFlow {
             val word = wordState.text.toString().trim()
             val translation = translationState.text.toString().trim()
-
+            // Если заполнено поле word — используем его как источник
+            // Иначе если заполнено translation — используем его как источник
             if (word.isNotEmpty()) {
                 word to true
             } else if (translation.isNotEmpty()) {
@@ -212,7 +218,7 @@ fun AddWordPopUpScreen(
             .debounce(timeoutMillis = DebounceDelayMs)
             .collectLatest { (text, wordIsSource) ->
                 if (text.isEmpty()) return@collectLatest
-                
+
                 if (wordIsSource) {
                     wordVariants.value = try {
                         fetchSuppliesFromApi(originalLanguage.value, text)
