@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -74,7 +75,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import androidx.compose.runtime.mutableIntStateOf
 
 @Composable
 fun AddWordPopUpScreen(
@@ -90,8 +90,8 @@ fun AddWordPopUpScreen(
     val originalLanguage = remember { mutableStateOf(viewModel.originLang.value) }
     val translationLanguage = remember { mutableStateOf(viewModel.translationLang.value) }
 
-    val originalFlagId = getFlagId(originalLanguage.value)
-    val translationFlagId = getFlagId(translationLanguage.value)
+    val originalFlagId by remember { derivedStateOf { getFlagId(originalLanguage.value) } }
+    val translationFlagId by remember { derivedStateOf { getFlagId(translationLanguage.value) } }
 
     val showFlagList = remember { mutableStateOf(false) }
     val wordState = rememberTextFieldState()
@@ -102,13 +102,43 @@ fun AddWordPopUpScreen(
     val focusManager = LocalFocusManager.current
     val translationFocusRequester = remember { FocusRequester() }
     val showWordsList = remember { mutableStateOf(false) }
+    var isSwap by remember { mutableStateOf(false) }
+
+    val showTranslationList = isTranslationFocused && translationVariants.value.isNotEmpty()
+    val showOriginList = isWordFocused && wordVariants.value.isNotEmpty()
 
     fun toggleFlagList() {
         showFlagList.value = !showFlagList.value
+
+    }
+
+    fun swapFlag() {
+        isSwap = !isSwap
+        val tempLang = originalLanguage.value
+        originalLanguage.value = translationLanguage.value
+        translationLanguage.value = tempLang
+
+        val tempWordState = wordState.text
+        wordState.edit {
+            replace(0, length, translationState.text.toString())
+        }
+        translationState.edit {
+            replace(0, length, tempWordState.toString())
+        }
+
+        // Подсказки и варианты перевода меняются местами вместе с полями и языками:
+        // список, что был подсказками к слову, становится подсказками к переводу, и наоборот.
+        // Это не приближение — раз wordVariants всегда на originalLanguage, а translationVariants
+        // всегда на translationLanguage (см. LaunchedEffect ниже), после свапа языков местами
+        // ровно так же должны встать местами и сами списки.
+        val tempVariants = wordVariants.value
+        wordVariants.value = translationVariants.value
+        translationVariants.value = tempVariants
     }
 
     fun onFlagSelected(flag: String) {
         translationLanguage.value = flag
+        originalLanguage.value = "ru"
 
         coroutineScope.launch {
             val word = wordState.text.toString()
@@ -146,7 +176,6 @@ fun AddWordPopUpScreen(
         }
     }
 
-
     fun saveResult() {
         viewModel.save(
             context = context,
@@ -168,24 +197,52 @@ fun AddWordPopUpScreen(
     }
 
     LaunchedEffect(originalLanguage.value, translationLanguage.value) {
-        snapshotFlow { wordState.text.toString() }.map { it.trim() }.distinctUntilChanged()
-            .debounce(timeoutMillis = DebounceDelayMs).collectLatest { text ->
+        snapshotFlow {
+            val word = wordState.text.toString().trim()
+            val translation = translationState.text.toString().trim()
 
-                wordVariants.value = try {
-                    fetchSuppliesFromApi(
-                        originalLanguage.value, text
-                    )
-                } catch (e: Exception) {
-                    emptyList()
-                }
-                translationVariants.value = try {
-                    fetchTranslateFromApi(
-                        original = originalLanguage.value,
-                        translation = translationLanguage.value,
-                        word = text
-                    )
-                } catch (e: Exception) {
-                    emptyList()
+            if (word.isNotEmpty()) {
+                word to true
+            } else if (translation.isNotEmpty()) {
+                translation to false
+            } else {
+                "" to true
+            }
+        }.distinctUntilChanged()
+            .debounce(timeoutMillis = DebounceDelayMs)
+            .collectLatest { (text, wordIsSource) ->
+                if (text.isEmpty()) return@collectLatest
+                
+                if (wordIsSource) {
+                    wordVariants.value = try {
+                        fetchSuppliesFromApi(originalLanguage.value, text)
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                    translationVariants.value = try {
+                        fetchTranslateFromApi(
+                            original = originalLanguage.value,
+                            translation = translationLanguage.value,
+                            word = text
+                        )
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                } else {
+                    wordVariants.value = try {
+                        fetchTranslateFromApi(
+                            original = translationLanguage.value,
+                            translation = originalLanguage.value,
+                            word = text
+                        )
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                    translationVariants.value = try {
+                        fetchSuppliesFromApi(translationLanguage.value, text)
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
                 }
             }
     }
@@ -236,12 +293,17 @@ fun AddWordPopUpScreen(
             }
 
             PopUpHeader(
-                originalFlagId, translationFlagId, closeFlagList = { toggleFlagList() })
+                originalFlagId,
+                translationFlagId,
+                closeFlagList = { toggleFlagList() },
+                swapFlag = ::swapFlag
+            )
+
 
             WordInput(
                 title = stringResource(R.string.word),
                 state = wordState,
-                showList = showWordsList.value && wordState.text.toString().isNotEmpty(),
+                showList = showOriginList,
                 error = wordError,
                 onFocusChange = ::onFocusChangeWord,
                 wordList = wordVariants.value,
@@ -256,7 +318,7 @@ fun AddWordPopUpScreen(
                 modifier = Modifier.focusRequester(translationFocusRequester),
                 title = stringResource(R.string.translation),
                 state = translationState,
-                showList = isTranslationFocused && translationVariants.value.isNotEmpty(),
+                showList = showTranslationList,
                 error = translationError,
                 onFocusChange = ::onFocusChangeTranslation,
                 wordList = translationVariants.value,
