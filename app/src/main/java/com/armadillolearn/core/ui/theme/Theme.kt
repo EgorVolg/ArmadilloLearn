@@ -11,18 +11,35 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
 
 private val LightColorScheme = lightColorScheme(
+    primary = Primary,
+    secondary = Cactus,
+    tertiary = DarkGreen,
     background = Primary,
-    secondary = Cactus, surface = Secondary, onPrimary = Text, onBackground = Text, onSurface = Text
+    surface = Secondary,
+    surfaceVariant = Cards,
+    onPrimary = Text,
+    onSecondary = SecondaryText,
+    onTertiary = Text,
+    onBackground = Text,
+    onSurface = Text,
+    error = ErrorRed,
+    errorContainer = Accent
 )
 
 private val DarkColorScheme = darkColorScheme(
-    background = PrimaryDark,
+    primary = Primary,
     secondary = Cactus,
+    tertiary = DarkGreen,
+    background = Cards,
     surface = Secondary,
+    surfaceVariant = DarkGreen,
     onPrimary = Text,
+    onSecondary = SecondaryText,
+    onTertiary = Text,
     onBackground = Text,
     onSurface = Text,
-    error = ErrorRed
+    error = ErrorRed,
+    errorContainer = Accent
 )
 
 private val AppTypography = Typography(

@@ -22,7 +22,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Accent
 import com.armadillolearn.core.ui.theme.AlphaEmptyBox
 import com.armadillolearn.core.ui.theme.PaddingEmptyTop
 import com.armadillolearn.core.ui.theme.PaddingEmptyVertical
@@ -37,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.graphics.Color
 import com.armadillolearn.core.ui.components.AddButton
-import com.armadillolearn.core.ui.theme.Text
 import com.armadillolearn.core.ui.theme.mobileBody
 import com.armadillolearn.core.ui.theme.sheetTitle
 
@@ -54,7 +52,7 @@ fun EmptyScreen(onShowWindow: () -> Unit) {
                 .fillMaxWidth()
                 .height(SizeEmptyBoxHeight)
                 .clip(RoundedCornerShape(RadiusPopup))
-                .background(Text.copy(alpha = AlphaEmptyBox)),
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = AlphaEmptyBox)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
 
@@ -66,7 +64,7 @@ fun EmptyScreen(onShowWindow: () -> Unit) {
                     Modifier
                         .size(SizeImageLarge)
                         .clip(RoundedCornerShape(RadiusImage))
-                        .border(SizeBorderThin, Accent, RoundedCornerShape(RadiusImage))
+                        .border(SizeBorderThin, MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusImage))
             )
 
             Spacer(modifier = Modifier.height(SizeSpacerDefault))

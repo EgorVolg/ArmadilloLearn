@@ -15,12 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
-import com.armadillolearn.core.ui.theme.Text
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Cactus
-import com.armadillolearn.core.ui.theme.ErrorRed
 import com.armadillolearn.feature.add_word.components.ValidationResult
 
 @Composable
@@ -30,7 +27,7 @@ fun Toast(result: ValidationResult) {
 
             .fillMaxWidth(0.9f)
             .heightIn(min = 65.dp)
-            .background(Text, RoundedCornerShape(12.dp)),
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (result.isValid) {
@@ -41,7 +38,7 @@ fun Toast(result: ValidationResult) {
                 painter = painterResource(id = R.drawable.check),
                 contentDescription = stringResource(R.string.done_successfully),
             )
-            Text(result.message, color = Cactus, style = MaterialTheme.typography.titleMedium)
+            Text(result.message, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.titleMedium)
         } else {
             Image(
                 modifier = Modifier
@@ -50,11 +47,11 @@ fun Toast(result: ValidationResult) {
                 painter = painterResource(
                     id = R.drawable.x_ico,
                 ),
-                colorFilter = ColorFilter.tint(ErrorRed),
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.error),
                 contentDescription = stringResource(R.string.error),
             )
             Text(
-                result.message, color = ErrorRed, style = MaterialTheme.typography.titleMedium
+                result.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleMedium
             )
         }
     }

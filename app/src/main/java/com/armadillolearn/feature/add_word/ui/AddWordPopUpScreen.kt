@@ -42,9 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.armadillolearn.R
 import androidx.compose.ui.res.stringResource
-import com.armadillolearn.core.ui.theme.Accent
 import com.armadillolearn.core.ui.theme.AlphaSpacer
-import com.armadillolearn.core.ui.theme.Cards
 import com.armadillolearn.core.ui.theme.DebounceDelayMs
 import com.armadillolearn.core.ui.theme.DragThreshold
 import com.armadillolearn.core.ui.theme.PaddingCardBottom
@@ -63,7 +61,6 @@ import com.armadillolearn.core.ui.theme.SizeFlagDot
 import com.armadillolearn.core.ui.theme.SizeFlagListWidth
 import com.armadillolearn.core.ui.theme.SizeSpacerHeight
 import com.armadillolearn.core.ui.theme.SizeSpacerWidth
-import com.armadillolearn.core.ui.theme.Text
 import com.armadillolearn.data.repository.Suggestion
 import com.armadillolearn.data.repository.fetchSuppliesFromApi
 import com.armadillolearn.data.repository.fetchTranslateFromApi
@@ -126,11 +123,6 @@ fun AddWordPopUpScreen(
             replace(0, length, tempWordState.toString())
         }
 
-        // Подсказки и варианты перевода меняются местами вместе с полями и языками:
-        // список, что был подсказками к слову, становится подсказками к переводу, и наоборот.
-        // Это не приближение — раз wordVariants всегда на originalLanguage, а translationVariants
-        // всегда на translationLanguage (см. LaunchedEffect ниже), после свапа языков местами
-        // ровно так же должны встать местами и сами списки.
         val tempVariants = wordVariants.value
         wordVariants.value = translationVariants.value
         translationVariants.value = tempVariants
@@ -261,7 +253,7 @@ fun AddWordPopUpScreen(
                 .graphicsLayer {
                     translationY = offsetY.coerceAtLeast(0f)
                 }
-                .background(Cards, RoundedCornerShape(RadiusPopup))
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(RadiusPopup))
                 .padding(
                     bottom = PaddingCardBottom,
                     top = PaddingCardTop,
@@ -291,7 +283,7 @@ fun AddWordPopUpScreen(
                 Spacer(
                     modifier = Modifier
                         .background(
-                            Text.copy(alpha = AlphaSpacer), RoundedCornerShape(RadiusSpacer)
+                            MaterialTheme.colorScheme.onBackground.copy(alpha = AlphaSpacer), RoundedCornerShape(RadiusSpacer)
                         )
                         .width(SizeSpacerWidth)
                         .height(SizeSpacerHeight)
@@ -337,7 +329,7 @@ fun AddWordPopUpScreen(
 
             Button(
                 modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(
-                    containerColor = Accent, contentColor = Text,
+                    containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onBackground,
                 ), shape = RoundedCornerShape(RadiusButton), onClick = { saveResult() }) {
                 Text(
                     text = stringResource(R.string.save),
@@ -360,11 +352,11 @@ fun AddWordPopUpScreen(
                     modifier = Modifier
                         .padding(top = PaddingFlagDotTop)
                         .size(SizeFlagDot)
-                        .background(Accent, RoundedCornerShape(RadiusFlagDot)),
+                        .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusFlagDot)),
                 )
                 Column(
                     modifier = Modifier
-                        .background(Accent, RoundedCornerShape(RadiusFlagList))
+                        .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusFlagList))
                         .width(SizeFlagListWidth),
 
                     verticalArrangement = Arrangement.spacedBy(10.dp),

@@ -48,7 +48,6 @@ import com.armadillolearn.core.ui.theme.PaddingCardHorizontal
 import com.armadillolearn.core.ui.theme.PaddingScreenHorizontal
 import com.armadillolearn.core.ui.theme.PaddingScreenTop
 import com.armadillolearn.core.ui.theme.PaddingToastTop
-import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.SplashDurationMs
 import com.armadillolearn.core.ui.theme.ToastDurationMs
 import com.armadillolearn.core.ui.theme.WordsTheme
@@ -131,7 +130,8 @@ class MainActivity : ComponentActivity() {
                 }
 
                 Surface(
-                    modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
                 ) {
                     if (showSplash) {
                         SplashScreen()
@@ -194,7 +194,7 @@ class MainActivity : ComponentActivity() {
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .background(
-                                            Primary.copy(alpha = AlphaOverlay)
+                                            MaterialTheme.colorScheme.primary.copy(alpha = AlphaOverlay)
                                         )
                                         .clickable {
                                             onShowWindow()

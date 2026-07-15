@@ -19,8 +19,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Cards
-import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.core.ui.theme.AlphaIconButton
 import com.armadillolearn.core.ui.theme.PaddingCardTop
 import com.armadillolearn.core.ui.theme.PaddingCardInner
@@ -58,12 +56,14 @@ fun Card(
         modifier = Modifier
             .padding(top = PaddingCardTop)
             .fillMaxWidth()
-            .background(Cards, RoundedCornerShape(RadiusCard)),
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(RadiusCard)),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
 
-        Column(modifier = Modifier.padding(PaddingCardInner).fillMaxWidth(0.8f)) {
+        Column(modifier = Modifier
+            .padding(PaddingCardInner)
+            .fillMaxWidth(0.8f)) {
             Text(
                 text = item.words.joinToString(),
                 style = MaterialTheme.typography.wordCardWord,
@@ -81,7 +81,8 @@ fun Card(
             }, modifier = Modifier
                 .padding(PaddingIconButton)
                 .background(
-                    Primary.copy(alpha = AlphaIconButton), RoundedCornerShape(RadiusIconButton)
+                    MaterialTheme.colorScheme.primary.copy(alpha = AlphaIconButton),
+                    RoundedCornerShape(RadiusIconButton)
                 )
         ) {
             Icon(

@@ -15,8 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.armadillolearn.core.ui.theme.Primary
-import com.armadillolearn.core.ui.theme.Text
 import com.armadillolearn.data.repository.Suggestion
 
 @Composable
@@ -28,7 +26,7 @@ fun SuppliesList(
             .fillMaxWidth()
             .heightIn(max = 200.dp)
             .background(
-                Text, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+                MaterialTheme.colorScheme.surface, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
             )
             .padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -36,7 +34,7 @@ fun SuppliesList(
             item {
                 Text(
                     text = "No suggestions",
-                    color = Primary.copy(alpha = 0.68f),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
@@ -47,7 +45,7 @@ fun SuppliesList(
                         onClick(item.word)
                     },
                     text = item.word,
-                    color = Primary.copy(alpha = 0.68f),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
                     style = MaterialTheme.typography.titleMedium
                 )
             }

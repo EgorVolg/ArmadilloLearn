@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,8 +21,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Accent
-import com.armadillolearn.core.ui.theme.Primary
 import com.armadillolearn.feature.add_word.components.getFlagId
 
 @Composable
@@ -36,7 +35,7 @@ fun LanguageSwitcher(
             .height(30.dp)
             .clip(RoundedCornerShape(18.dp))
             .clickable() { closeFlagList() }
-            .background(Accent), contentAlignment = Alignment.Center) {
+            .background(MaterialTheme.colorScheme.errorContainer), contentAlignment = Alignment.Center) {
 
         Icon(
             modifier = Modifier

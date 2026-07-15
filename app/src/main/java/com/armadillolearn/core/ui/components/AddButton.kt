@@ -5,14 +5,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Accent
-import com.armadillolearn.core.ui.theme.Text
 import com.armadillolearn.core.ui.theme.SizeAddButton
 import com.armadillolearn.core.ui.theme.SizeImageSmall
 import com.armadillolearn.core.ui.theme.SizeContentPadding
@@ -29,8 +28,8 @@ fun AddButton(
         contentPadding = PaddingValues(SizeContentPadding),
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = Accent,
-                contentColor = Text
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onBackground
             )
     ) {
         Image(

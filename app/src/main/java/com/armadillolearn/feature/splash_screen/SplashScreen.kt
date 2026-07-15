@@ -19,7 +19,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.Accent
 import com.armadillolearn.core.ui.theme.RadiusImage
 import com.armadillolearn.core.ui.theme.SizeBorderThin
 import com.armadillolearn.core.ui.theme.SizeImageLarge
@@ -45,7 +44,7 @@ fun SplashScreen(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .size(SizeImageLarge)
                 .clip(RoundedCornerShape(RadiusImage))
-                .border(SizeBorderThin, Accent, RoundedCornerShape(RadiusImage))
+                .border(SizeBorderThin, MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusImage))
         )
 
         Spacer(modifier = Modifier.height(SizeSpacerLarge))
