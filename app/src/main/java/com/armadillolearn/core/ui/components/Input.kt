@@ -48,6 +48,7 @@ import com.armadillolearn.core.ui.theme.InputBackgroundLight
 import com.armadillolearn.core.ui.theme.InputBorderDark
 import com.armadillolearn.core.ui.theme.InputIconColor
 import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
+import com.armadillolearn.core.ui.theme.SecondaryText
 import com.armadillolearn.core.ui.theme.SmallButton
 import com.armadillolearn.core.ui.theme.TextDark
 import com.armadillolearn.core.ui.theme.searchPlaceholder
@@ -139,7 +140,7 @@ fun SearchWord(
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 12.sp,
                     letterSpacing = 0.sp,
-                    color = inputTextColor,
+                    color = SecondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Clip
                 )
@@ -159,7 +160,7 @@ fun SearchWord(
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 12.sp,
                     letterSpacing = 0.sp,
-                    color = inputTextColor,
+                    color = SecondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Clip
                 )

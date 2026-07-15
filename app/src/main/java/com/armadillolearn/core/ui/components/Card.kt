@@ -65,14 +65,14 @@ fun Card(
             .fillMaxWidth()
             .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(RadiusCard))
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(RadiusCard)),
-        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
 
         Column(
             modifier = Modifier
-                .padding(PaddingCardInner)
-                .fillMaxWidth(0.8f)
+                .padding(horizontal = PaddingCardInner, vertical = 19.dp)
+                .fillMaxWidth(0.5f)
         ) {
             Text(
                 text = item.words.joinToString(),

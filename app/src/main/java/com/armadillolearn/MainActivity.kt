@@ -118,7 +118,6 @@ class MainActivity : ComponentActivity() {
                 toastResult = result
             }
 
-            val appBorderColor = if (darkTheme) AppBorderDark else AppBorderLight
             WordsTheme(darkTheme = darkTheme) {
                 SideEffect {
                     enableEdgeToEdge(
@@ -139,8 +138,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     Surface(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .border(8.dp, appBorderColor, RoundedCornerShape(36.dp)),
+                            .fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
 
                     ) {
