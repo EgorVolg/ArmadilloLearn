@@ -21,6 +21,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
+import com.armadillolearn.core.ui.theme.InputBackgroundDark
+import com.armadillolearn.core.ui.theme.InputBackgroundLight
+import com.armadillolearn.core.ui.theme.InputBorderDark
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
+import com.armadillolearn.core.ui.theme.RadiusFlagList
 import com.armadillolearn.feature.add_word.components.getFlagId
 
 @Composable
@@ -29,13 +34,19 @@ fun LanguageSwitcher(
     originalLanguage: Int,
     translationLanguage: Int
 ) {
+    val isDark = LocalIsDarkTheme.current
+    val switcherBackground = if (isDark) InputBackgroundDark else InputBackgroundLight
+    val switcherBorder = if (isDark) InputBorderDark else InputBorderDark
+
     Box(
         modifier = Modifier
             .width(50.dp)
             .height(30.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(RadiusFlagList))
             .clickable() { closeFlagList() }
-            .background(MaterialTheme.colorScheme.errorContainer), contentAlignment = Alignment.Center) {
+            .border(1.dp, switcherBorder, RoundedCornerShape(RadiusFlagList))
+            .background(switcherBackground, RoundedCornerShape(RadiusFlagList)),
+        contentAlignment = Alignment.Center) {
 
         Icon(
             modifier = Modifier

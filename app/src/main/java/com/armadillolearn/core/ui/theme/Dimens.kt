@@ -2,7 +2,31 @@ package com.armadillolearn.core.ui.theme
 
 import androidx.compose.ui.unit.dp
 
-// Padding
+// ===== Spacing (from style-table.md) =====
+
+/** Стандартный зазор: 18px — списки и внутренние элементы */
+val SpacingDefault = 18.dp
+
+/** Плотный зазор: 10px — бейджи, теги, компактные группы */
+val SpacingCompact = 10.dp
+
+/** Паддинг контейнера: 32px — крупные секции и виджеты */
+val PaddingContainer = 32.dp
+
+
+// ===== Corner Radius (from style-table.md) =====
+
+/** Pill radius: 999px — кнопки, бейджи, круглые элементы */
+val RadiusPill = 999.dp
+
+/** Widget radius: 24px — карточки и виджеты */
+val RadiusWidget = 24.dp
+
+/** Section radius: 32px — крупные секционные контейнеры */
+val RadiusSection = 32.dp
+
+
+// ===== Legacy Padding (kept for backward compatibility) =====
 val PaddingScreenHorizontal = 24.dp
 val PaddingScreenTop = 14.dp
 val PaddingCardHorizontal = 18.dp
@@ -21,7 +45,7 @@ val PaddingFlagListEnd = 18.dp
 val PaddingFlagListVertical = 10.dp
 val PaddingFlagDotTop = 8.dp
 
-// Corner Radius
+// ===== Legacy Corner Radius =====
 val RadiusCard = 20.dp
 val RadiusPopup = 30.dp
 val RadiusButton = 18.dp
@@ -31,7 +55,7 @@ val RadiusImage = 100.dp
 val RadiusSpacer = 30.dp
 val RadiusFlagDot = 100.dp
 
-// Sizes
+// ===== Legacy Sizes =====
 val SizeImageLarge = 132.dp
 val SizeImageSmall = 26.dp
 val SizeAddButton = 62.dp
@@ -48,13 +72,13 @@ val SizeSpacerLarge = 18.dp
 val SizeBorderThin = 2.dp
 val SizeContentPadding = 18.dp
 
-// Alphas
+// ===== Legacy Alphas =====
 val AlphaOverlay = 0.72f
 val AlphaIconButton = 0.58f
 val AlphaEmptyBox = 0.08f
 val AlphaSpacer = 0.34f
 
-// Animation
+// ===== Legacy Animation =====
 val SplashDurationMs = 1000L
 val ToastDurationMs = 2400L
 val AnimationFastMs = 300

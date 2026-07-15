@@ -9,37 +9,57 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+
+val LocalIsDarkTheme = staticCompositionLocalOf { false }
 
 private val LightColorScheme = lightColorScheme(
+    // Фон приложения — Desert/Background
     primary = Primary,
+    // Позитивный акцент — Desert/Cactus Green
     secondary = Cactus,
+    // Глубокий акцент — Desert/Dark Green
     tertiary = DarkGreen,
+    // Фон приложения — Desert/Background
     background = Primary,
-    surface = Secondary,
+    // Карточки — Desert/Card
+    surface = Cards,
+    // Карточки — Desert/Card
     surfaceVariant = Cards,
+    // Основной текст — Desert/Cream Text
     onPrimary = Text,
-    onSecondary = SecondaryText,
+    onSecondary = Text,
     onTertiary = Text,
     onBackground = Text,
     onSurface = Text,
     error = ErrorRed,
+    // Акцент — Desert/Accent
     errorContainer = Accent
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Primary,
-    secondary = Cactus,
-    tertiary = DarkGreen,
-    background = Cards,
-    surface = Secondary,
-    surfaceVariant = DarkGreen,
-    onPrimary = Text,
-    onSecondary = SecondaryText,
-    onTertiary = Text,
-    onBackground = Text,
-    onSurface = Text,
+    // Фон приложения — Desert/Background Dark
+    primary = PrimaryDark,
+    // Позитивный акцент — Desert/Cactus Green Dark
+    secondary = CactusDark,
+    // Глубокий акцент — Desert/Dark Green Dark
+    tertiary = DarkGreenDark,
+    // Фон приложения — Desert/Background Dark
+    background = PrimaryDark,
+    // Карточки — Desert/Card Dark
+    surface = CardsDark,
+    // Карточки — Desert/Card Dark
+    surfaceVariant = CardsDark,
+    // Основной текст — Desert/Cream Text Dark
+    onPrimary = TextDark,
+    onSecondary = TextDark,
+    onTertiary = TextDark,
+    onBackground = TextDark,
+    onSurface = TextDark,
     error = ErrorRed,
-    errorContainer = Accent
+    // Акцент — Desert/Accent Dark
+    errorContainer = AccentDark
 )
 
 private val AppTypography = Typography(
@@ -189,5 +209,7 @@ val Typography.chipText: TextStyle
 @Composable
 fun WordsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    MaterialTheme(colorScheme = colorScheme, typography = AppTypography, content = content)
+    CompositionLocalProvider(LocalIsDarkTheme provides darkTheme) {
+        MaterialTheme(colorScheme = colorScheme, typography = AppTypography, content = content)
+    }
 }

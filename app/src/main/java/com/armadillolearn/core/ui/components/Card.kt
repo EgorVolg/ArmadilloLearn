@@ -1,6 +1,7 @@
 package com.armadillolearn.core.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
@@ -15,11 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.armadillolearn.R
-import com.armadillolearn.core.ui.theme.AlphaIconButton
+import com.armadillolearn.core.ui.theme.CardTextDark
+import com.armadillolearn.core.ui.theme.CardTextLight
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
 import com.armadillolearn.core.ui.theme.PaddingCardTop
 import com.armadillolearn.core.ui.theme.PaddingCardInner
 import com.armadillolearn.core.ui.theme.PaddingIconButton
@@ -52,25 +56,33 @@ fun Card(
         )
     }
 
+    val isDark = LocalIsDarkTheme.current
+    val cardTextColor = if (isDark) CardTextDark else CardTextLight
+
     Row(
         modifier = Modifier
             .padding(top = PaddingCardTop)
             .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(RadiusCard))
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(RadiusCard)),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
 
-        Column(modifier = Modifier
-            .padding(PaddingCardInner)
-            .fillMaxWidth(0.8f)) {
+        Column(
+            modifier = Modifier
+                .padding(PaddingCardInner)
+                .fillMaxWidth(0.8f)
+        ) {
             Text(
                 text = item.words.joinToString(),
                 style = MaterialTheme.typography.wordCardWord,
+                color = cardTextColor,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
             Text(
                 text = item.translations.joinToString(),
+                color = cardTextColor,
                 style = MaterialTheme.typography.wordCardTranslation
             )
         }
@@ -81,7 +93,7 @@ fun Card(
             }, modifier = Modifier
                 .padding(PaddingIconButton)
                 .background(
-                    MaterialTheme.colorScheme.primary.copy(alpha = AlphaIconButton),
+                    Color(0xFFF0A06C).copy(alpha = 0.16f),
                     RoundedCornerShape(RadiusIconButton)
                 )
         ) {

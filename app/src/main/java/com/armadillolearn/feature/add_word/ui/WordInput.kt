@@ -28,6 +28,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.armadillolearn.R
+import com.armadillolearn.core.ui.theme.InputBackgroundDark
+import com.armadillolearn.core.ui.theme.InputBackgroundLight
+import com.armadillolearn.core.ui.theme.InputIconColor
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
+import com.armadillolearn.core.ui.theme.TextDark
 import com.armadillolearn.data.repository.Suggestion
 import com.armadillolearn.feature.add_word.components.Flags
 import com.armadillolearn.feature.add_word.components.getFlagId
@@ -47,6 +52,10 @@ fun WordInput(
     imeAction: ImeAction = ImeAction.Next,
     onImeAction: () -> Unit = {}
 ) {
+    val isDark = LocalIsDarkTheme.current
+    val inputBackground = if (isDark) InputBackgroundDark else InputBackgroundLight
+    val inputTextColor = if (isDark) TextDark else InputIconColor
+
     fun handleWordSelected(word: String) {
         onWordSelected(word)
     }
@@ -64,7 +73,7 @@ fun WordInput(
                     )
                 )
                 .background(
-                    MaterialTheme.colorScheme.onPrimary, RoundedCornerShape(
+                    inputBackground, RoundedCornerShape(
                         topStart = 24.dp,
                         topEnd = 24.dp,
                         bottomStart = if (!showList) 24.dp else 0.dp,
@@ -91,7 +100,7 @@ fun WordInput(
                     text = if (error) stringResource(
                         R.string.field_cannot_be_empty, title
                     ) else title,
-                    color = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
+                    color = if (error) MaterialTheme.colorScheme.error else inputTextColor.copy(alpha = 0.68f),
                     style = MaterialTheme.typography.labelSmall
                 )
 
@@ -109,7 +118,7 @@ fun WordInput(
                     focusedBorderColor = Color.Transparent,
                     unfocusedBorderColor = Color.Transparent,
                 ),
-                textStyle = MaterialTheme.typography.titleMedium.copy(MaterialTheme.colorScheme.primary),
+                textStyle = MaterialTheme.typography.titleMedium.copy(inputTextColor),
                 state = state,
                 shape = RoundedCornerShape(
                     topStart = 0.dp,
@@ -121,7 +130,7 @@ fun WordInput(
                 placeholder = {
                     Text(
                         text = stringResource(R.string.enter_the, title),
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
+                        color = inputTextColor.copy(alpha = 0.68f),
                         style = MaterialTheme.typography.titleMedium
                     )
                 },

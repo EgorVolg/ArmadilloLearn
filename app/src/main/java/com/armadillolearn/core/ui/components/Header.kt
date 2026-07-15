@@ -21,11 +21,16 @@ import com.armadillolearn.R
 
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
+import com.armadillolearn.core.ui.theme.HeaderSubtextDark
+import com.armadillolearn.core.ui.theme.HeaderSubtextLight
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
 import com.armadillolearn.core.ui.theme.PaddingHeaderBottom
 import com.armadillolearn.core.ui.theme.SizeHeaderHeight
 
 @Composable
 fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) {
+    val isDark = LocalIsDarkTheme.current
+    val headerSubtextColor = if (isDark) HeaderSubtextDark else HeaderSubtextLight
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -37,12 +42,15 @@ fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) 
         Column(modifier = Modifier.height(SizeHeaderHeight)) {
             if (!searchQuery) {
                 Text(
+                    color = MaterialTheme.colorScheme.onPrimary,
                     text = stringResource(R.string.my_words), style = MaterialTheme.typography.displayMedium
                 )
 
                 if (cardCount > 0) {
                     Text(
-                        text = stringResource(R.string.cards_count, cardCount), style = MaterialTheme.typography.bodySmall
+                        text = stringResource(R.string.cards_count, cardCount),
+                        color = headerSubtextColor,
+                        style = MaterialTheme.typography.bodySmall
                     )
                 }
             } else {
@@ -59,7 +67,9 @@ fun Header(onThemeToggle: () -> Unit, cardCount: Int = 0, searchQuery: Boolean) 
                 modifier = Modifier.clickable { onThemeToggle() })
         } else {
             Text(
-                text = stringResource(R.string.found_count, cardCount), style = MaterialTheme.typography.bodySmall
+                text = stringResource(R.string.found_count, cardCount),
+                color = headerSubtextColor,
+                style = MaterialTheme.typography.bodySmall
             )
         }
     }

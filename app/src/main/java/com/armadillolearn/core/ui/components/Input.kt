@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,7 +41,15 @@ import androidx.compose.ui.unit.sp
 import com.armadillolearn.R
 import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
+import com.armadillolearn.core.ui.theme.Accent
+import com.armadillolearn.core.ui.theme.Cactus
+import com.armadillolearn.core.ui.theme.InputBackgroundDark
+import com.armadillolearn.core.ui.theme.InputBackgroundLight
+import com.armadillolearn.core.ui.theme.InputBorderDark
+import com.armadillolearn.core.ui.theme.InputIconColor
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
 import com.armadillolearn.core.ui.theme.SmallButton
+import com.armadillolearn.core.ui.theme.TextDark
 import com.armadillolearn.core.ui.theme.searchPlaceholder
 
 @Composable
@@ -53,6 +60,10 @@ fun SearchWord(
     val state = rememberTextFieldState()
     val focusManager = LocalFocusManager.current
     val currentFilter by selectedFilter.collectAsState()
+
+    val isDark = LocalIsDarkTheme.current
+    val inputBackground = if (isDark) InputBackgroundDark else InputBackgroundLight
+    val inputTextColor = if (isDark) TextDark else InputIconColor
 
     fun clear() {
         state.edit {
@@ -71,7 +82,7 @@ fun SearchWord(
             Text(
                 text = stringResource(R.string.search_hint),
                 style = MaterialTheme.typography.searchPlaceholder,
-                color = MaterialTheme.colorScheme.primary
+                color = inputTextColor
             )
         },
         modifier = Modifier
@@ -81,23 +92,22 @@ fun SearchWord(
             .height(56.dp),
         state = state,
         textStyle = MaterialTheme.typography.labelLarge.copy(
-            color = MaterialTheme.colorScheme.primary
+            color = inputTextColor
         ),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(25.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.onPrimary,
-            unfocusedContainerColor = MaterialTheme.colorScheme.onPrimary,
-            focusedBorderColor = MaterialTheme.colorScheme.errorContainer,
+            focusedContainerColor = inputBackground,
+            unfocusedContainerColor = inputBackground,
+            focusedBorderColor = InputBorderDark,
             unfocusedBorderColor = Color.Transparent,
         ),
-
 
         leadingIcon = {
             Icon(
                 painter = painterResource(id = R.drawable.search_ico),
                 modifier = Modifier.size(24.dp),
                 contentDescription = stringResource(R.string.search),
-                tint = MaterialTheme.colorScheme.primary
+                tint = InputIconColor
             )
         },
 
@@ -108,7 +118,7 @@ fun SearchWord(
                         painter = painterResource(id = R.drawable.x_ico),
                         modifier = Modifier.size(24.dp),
                         contentDescription = stringResource(R.string.remove),
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = InputIconColor
                     )
                 }
             }
@@ -119,9 +129,9 @@ fun SearchWord(
         Row {
             SmallButton(
                 onClick = { onSearchChanged(state.text.toString(), "Word") },
-                containerColor = if (currentFilter == "Word") MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.24f),
-                borderColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
-                contentColor = MaterialTheme.colorScheme.onBackground
+                containerColor = if (currentFilter == "Word") Accent else Accent.copy(alpha = 0.24f),
+                borderColor = Accent.copy(alpha = 0.45f),
+                contentColor = inputTextColor
             ) {
                 Text(
                     text = stringResource(R.string.word),
@@ -129,7 +139,7 @@ fun SearchWord(
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 12.sp,
                     letterSpacing = 0.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = inputTextColor,
                     maxLines = 1,
                     overflow = TextOverflow.Clip
                 )
@@ -139,9 +149,9 @@ fun SearchWord(
 
             SmallButton(
                 onClick = { onSearchChanged(state.text.toString(), "Translation") },
-                containerColor = if (currentFilter == "Translation") MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.secondary.copy(alpha = 0.24f),
-                borderColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f),
-                contentColor = MaterialTheme.colorScheme.onBackground
+                containerColor = if (currentFilter == "Translation") Cactus else Cactus.copy(alpha = 0.24f),
+                borderColor = Cactus.copy(alpha = 0.45f),
+                contentColor = inputTextColor
             ) {
                 Text(
                     text = stringResource(R.string.translation),
@@ -149,7 +159,7 @@ fun SearchWord(
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 12.sp,
                     letterSpacing = 0.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = inputTextColor,
                     maxLines = 1,
                     overflow = TextOverflow.Clip
                 )

@@ -2,6 +2,7 @@ package com.armadillolearn.feature.add_word.ui
 
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +46,9 @@ import androidx.compose.ui.res.stringResource
 import com.armadillolearn.core.ui.theme.AlphaSpacer
 import com.armadillolearn.core.ui.theme.DebounceDelayMs
 import com.armadillolearn.core.ui.theme.DragThreshold
+import com.armadillolearn.core.ui.theme.InputBackgroundDark
+import com.armadillolearn.core.ui.theme.InputBackgroundLight
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
 import com.armadillolearn.core.ui.theme.PaddingCardBottom
 import com.armadillolearn.core.ui.theme.PaddingCardHorizontal
 import com.armadillolearn.core.ui.theme.PaddingCardTop
@@ -171,8 +175,10 @@ fun AddWordPopUpScreen(
 
     fun saveResult() {
         val isOriginalRussian = originalLanguage.value == "ru"
-        val wordToSave = if (isOriginalRussian) wordState.text.toString() else translationState.text.toString()
-        val translationToSave = if (isOriginalRussian) translationState.text.toString() else wordState.text.toString()
+        val wordToSave =
+            if (isOriginalRussian) wordState.text.toString() else translationState.text.toString()
+        val translationToSave =
+            if (isOriginalRussian) translationState.text.toString() else wordState.text.toString()
 
         viewModel.save(
             context = context,
@@ -253,7 +259,10 @@ fun AddWordPopUpScreen(
                 .graphicsLayer {
                     translationY = offsetY.coerceAtLeast(0f)
                 }
-                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(RadiusPopup))
+                .background(
+                    MaterialTheme.colorScheme.surfaceVariant,
+                    RoundedCornerShape(RadiusPopup)
+                )
                 .padding(
                     bottom = PaddingCardBottom,
                     top = PaddingCardTop,
@@ -283,7 +292,8 @@ fun AddWordPopUpScreen(
                 Spacer(
                     modifier = Modifier
                         .background(
-                            MaterialTheme.colorScheme.onBackground.copy(alpha = AlphaSpacer), RoundedCornerShape(RadiusSpacer)
+                            MaterialTheme.colorScheme.onBackground.copy(alpha = AlphaSpacer),
+                            RoundedCornerShape(RadiusSpacer)
                         )
                         .width(SizeSpacerWidth)
                         .height(SizeSpacerHeight)
@@ -329,7 +339,8 @@ fun AddWordPopUpScreen(
 
             Button(
                 modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onBackground,
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onBackground,
                 ), shape = RoundedCornerShape(RadiusButton), onClick = { saveResult() }) {
                 Text(
                     text = stringResource(R.string.save),
@@ -352,11 +363,19 @@ fun AddWordPopUpScreen(
                     modifier = Modifier
                         .padding(top = PaddingFlagDotTop)
                         .size(SizeFlagDot)
-                        .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusFlagDot)),
+                        .background(
+                            MaterialTheme.colorScheme.errorContainer,
+                            RoundedCornerShape(RadiusFlagDot)
+                        ),
                 )
+                val isDarkFlag = LocalIsDarkTheme.current
+                val flagListBackground =
+                    if (isDarkFlag) InputBackgroundDark else InputBackgroundLight
+
                 Column(
                     modifier = Modifier
-                        .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusFlagList))
+                        .background(flagListBackground, RoundedCornerShape(RadiusFlagList))
+                        .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(RadiusFlagList))
                         .width(SizeFlagListWidth),
 
                     verticalArrangement = Arrangement.spacedBy(10.dp),

@@ -15,18 +15,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.armadillolearn.core.ui.theme.InputBackgroundDark
+import com.armadillolearn.core.ui.theme.InputBackgroundLight
+import com.armadillolearn.core.ui.theme.InputIconColor
+import com.armadillolearn.core.ui.theme.LocalIsDarkTheme
+import com.armadillolearn.core.ui.theme.TextDark
 import com.armadillolearn.data.repository.Suggestion
 
 @Composable
 fun SuppliesList(
     words: List<Suggestion>, onClick: (String) -> Unit
 ) {
+    val isDark = LocalIsDarkTheme.current
+    val listBackground = if (isDark) InputBackgroundDark else InputBackgroundLight
+    val listTextColor = if (isDark) TextDark else InputIconColor
+
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 200.dp)
             .background(
-                MaterialTheme.colorScheme.surface, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+                listBackground, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
             )
             .padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -34,7 +43,7 @@ fun SuppliesList(
             item {
                 Text(
                     text = "No suggestions",
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
+                    color = listTextColor.copy(alpha = 0.68f),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
@@ -45,7 +54,7 @@ fun SuppliesList(
                         onClick(item.word)
                     },
                     text = item.word,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f),
+                    color = listTextColor,
                     style = MaterialTheme.typography.titleMedium
                 )
             }
