@@ -13,7 +13,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -35,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.armadillolearn.core.ui.components.Header
@@ -43,6 +46,8 @@ import com.armadillolearn.core.ui.theme.AlphaOverlay
 import com.armadillolearn.core.ui.theme.AnimationDelayMs
 import com.armadillolearn.core.ui.theme.AnimationFastMs
 import com.armadillolearn.core.ui.theme.AnimationSlowMs
+import com.armadillolearn.core.ui.theme.AppBorderDark
+import com.armadillolearn.core.ui.theme.AppBorderLight
 import com.armadillolearn.core.ui.theme.PaddingCardBottom
 import com.armadillolearn.core.ui.theme.PaddingCardHorizontal
 import com.armadillolearn.core.ui.theme.PaddingScreenHorizontal
@@ -113,6 +118,7 @@ class MainActivity : ComponentActivity() {
                 toastResult = result
             }
 
+            val appBorderColor = if (darkTheme) AppBorderDark else AppBorderLight
             WordsTheme(darkTheme = darkTheme) {
                 SideEffect {
                     enableEdgeToEdge(
@@ -128,19 +134,23 @@ class MainActivity : ComponentActivity() {
                         isAppearanceLightNavigationBars = !darkTheme
                     }
                 }
+                if (showSplash) {
+                    SplashScreen()
+                } else {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .border(8.dp, appBorderColor, RoundedCornerShape(36.dp)),
+                        color = MaterialTheme.colorScheme.background
 
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    if (showSplash) {
-                        SplashScreen()
-                    } else {
+                    ) {
+
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .navigationBarsPadding()
                         ) {
+
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()

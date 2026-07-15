@@ -51,6 +51,15 @@ val DarkGreenDark = Color(0xFF1C5240)
 val SubtleTransparencyDark = Color(0x1AFFEFE2)
 
 
+// ===== App Border Colors =====
+
+/** Рамка приложения — светлая тема: F5E4D8 14% */
+val AppBorderLight = Color(0x24F5E4D8)
+
+/** Рамка приложения — тёмная тема: F5E4D8 10% */
+val AppBorderDark = Color(0x1AF5E4D8)
+
+
 // ===== Card & Header Text Colors (muted for eye comfort) =====
 
 /** Текст на карточках — светлая тема: фон A86D54, текст мягкий */

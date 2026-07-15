@@ -86,7 +86,7 @@ fun SearchWord(
             )
         },
         modifier = Modifier
-            .padding(bottom = 16.dp)
+            .padding(bottom = 8.dp)
             .fillMaxWidth()
             .background(Color.Transparent)
             .height(56.dp),
