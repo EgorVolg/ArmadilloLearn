@@ -1,19 +1,24 @@
 package com.armadillolearn.feature.widgets
 
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
 import android.content.Context
-import androidx.glance.GlanceId
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.provideContent
-import com.armadillolearn.data.repository.getUserWords
+import com.armadillolearn.R
 
-class Large4x3Widget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val words = getUserWords(context)
-        provideContent { WidgetContent(words = words) }
+class Large4x3WidgetReceiver : AppWidgetProvider() {
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        for (appWidgetId in appWidgetIds) {
+            val views = WidgetContentHelper.getWidgetRemoteViews(
+                context = context,
+                appWidgetId = appWidgetId,
+                layoutResId = R.layout.widget_large_4x3_layout,
+                maxWords = 10
+            )
+            appWidgetManager.updateAppWidget(appWidgetId, views)
+        }
     }
-}
-
-class Large4x3WidgetReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = Large4x3Widget()
 }

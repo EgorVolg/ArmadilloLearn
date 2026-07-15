@@ -8,6 +8,7 @@ import com.armadillolearn.data.repository.UserWord
 import com.armadillolearn.data.repository.addUserWord
 import com.armadillolearn.data.repository.deleteUserWord
 import com.armadillolearn.data.repository.getUserWords
+import com.armadillolearn.feature.widgets.WidgetUpdateManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,6 +76,7 @@ class WordsViewModel : ViewModel() {
         viewModelScope.launch {
             deleteUserWord(context, word.id)
             loadWords(context)
+            WidgetUpdateManager.updateAllWidgets(context)
         }
     }
 
@@ -101,6 +103,9 @@ class WordsViewModel : ViewModel() {
         )
         if (saved) {
             onSuccess()
+            viewModelScope.launch {
+                WidgetUpdateManager.updateAllWidgets(context)
+            }
             showToast(ValidationResult(true, context.getString(R.string.word_saved_successfully)))
         } else {
             showToast(ValidationResult(false, context.getString(R.string.could_not_save_word)))
