@@ -14,7 +14,6 @@ class Full4x4WidgetReceiver : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = WidgetContentHelper.getWidgetRemoteViews(
                 context = context,
-                appWidgetId = appWidgetId,
                 layoutResId = R.layout.widget_full_4x4_layout,
                 maxWords = 15
             )

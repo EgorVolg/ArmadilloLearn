@@ -9,10 +9,8 @@ import com.armadillolearn.data.repository.getUserWords
 import kotlinx.coroutines.runBlocking
 
 object WidgetContentHelper {
-
     fun getWidgetRemoteViews(
         context: Context,
-        appWidgetId: Int,
         layoutResId: Int,
         maxWords: Int = Int.MAX_VALUE
     ): RemoteViews {
