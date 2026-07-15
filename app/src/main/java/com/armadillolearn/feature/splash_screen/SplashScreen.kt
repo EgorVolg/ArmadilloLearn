@@ -44,19 +44,28 @@ fun SplashScreen(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .size(SizeImageLarge)
                 .clip(RoundedCornerShape(RadiusImage))
-                .border(SizeBorderThin, MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(RadiusImage))
+                .border(
+                    SizeBorderThin,
+                    MaterialTheme.colorScheme.errorContainer,
+                    RoundedCornerShape(RadiusImage)
+                )
         )
 
         Spacer(modifier = Modifier.height(SizeSpacerLarge))
 
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.sheetTitle,
-                textAlign = TextAlign.Center
-            )
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.sheetTitle,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground
+        )
 
         Spacer(modifier = Modifier.height(SizeSpacerLarge))
 
-        Text(text = stringResource(R.string.let_start_together), style = MaterialTheme.typography.mobileBody)
+        Text(
+            text = stringResource(R.string.let_start_together),
+            style = MaterialTheme.typography.mobileBody,
+            color = MaterialTheme.colorScheme.onBackground
+        )
     }
 }
