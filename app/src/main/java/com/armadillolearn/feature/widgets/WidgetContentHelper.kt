@@ -1,9 +1,12 @@
 package com.armadillolearn.feature.widgets
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.widget.RemoteViews
+import com.armadillolearn.MainActivity
 import com.armadillolearn.R
 import com.armadillolearn.data.repository.getUserWords
 import kotlinx.coroutines.runBlocking
@@ -16,6 +19,17 @@ object WidgetContentHelper {
     ): RemoteViews {
         val words = runBlocking { getUserWords(context) }
         val views = RemoteViews(context.packageName, layoutResId)
+
+        val openAppIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val openAppPendingIntent = PendingIntent.getActivity(
+            context,
+            0,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        views.setOnClickPendingIntent(R.id.widget_root, openAppPendingIntent)
 
         val wordsToShow = if (words.size > maxWords) words.take(maxWords) else words
 
@@ -52,19 +66,19 @@ object WidgetContentHelper {
         val appWidgetManager = AppWidgetManager.getInstance(context)
 
         val widgetConfigs = listOf(
-            Small2x1WidgetReceiver::class.java to R.layout.widget_small_2x1_layout,
-            Medium3x2WidgetReceiver::class.java to R.layout.widget_medium_3x2_layout,
-            Large4x2WidgetReceiver::class.java to R.layout.widget_large_4x2_layout,
-            Large4x3WidgetReceiver::class.java to R.layout.widget_large_4x3_layout,
-            Full4x4WidgetReceiver::class.java to R.layout.widget_full_4x4_layout
+            Triple(Small2x1WidgetReceiver::class.java, R.layout.widget_small_2x1_layout, 5),
+            Triple(Medium3x2WidgetReceiver::class.java, R.layout.widget_medium_3x2_layout, 5),
+            Triple(Large4x2WidgetReceiver::class.java, R.layout.widget_large_4x2_layout, 8),
+            Triple(Large4x3WidgetReceiver::class.java, R.layout.widget_large_4x3_layout, 10),
+            Triple(Full4x4WidgetReceiver::class.java, R.layout.widget_full_4x4_layout, 15)
         )
 
-        for ((widgetClass, layoutRes) in widgetConfigs) {
+        for ((widgetClass, layoutRes, maxWords) in widgetConfigs) {
             val ids = appWidgetManager.getAppWidgetIds(
                 ComponentName(context, widgetClass)
             )
             for (appWidgetId in ids) {
-                val views = getWidgetRemoteViews(context, appWidgetId, layoutRes)
+                val views = getWidgetRemoteViews(context, layoutRes, maxWords)
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }
