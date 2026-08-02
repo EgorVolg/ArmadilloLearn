@@ -63,7 +63,7 @@ val AppBorderDark = Color(0x1AF5E4D8)
 // ===== Card & Header Text Colors (muted for eye comfort) =====
 
 /** Текст на карточках — светлая тема: фон A86D54, текст мягкий */
-val CardTextLight = Color(0xFFD7B8A5)
+val CardTextLight = Color(0xFFD4C5B8)
 
 /** Текст на карточках — тёмная тема: фон 35231E, текст мягкий */
 val CardTextDark = Color(0xFFD4C5B8)

@@ -51,9 +51,9 @@ fun SuppliesList(
             items(words) { item ->
                 Text(
                     modifier = Modifier.clickable {
-                        onClick(item.word)
+                        onClick(item.word.replaceFirstChar { it.uppercase() })
                     },
-                    text = item.word,
+                    text = item.word.replaceFirstChar { it.uppercase() },
                     color = listTextColor,
                     style = MaterialTheme.typography.titleMedium
                 )

@@ -57,7 +57,7 @@ fun Card(
     }
 
     val isDark = LocalIsDarkTheme.current
-    val cardTextColor = if (isDark) CardTextDark else CardTextLight
+    val cardTextColor = if (isDark) CardTextDark else MaterialTheme.colorScheme.onPrimary
 
     Row(
         modifier = Modifier
@@ -82,7 +82,7 @@ fun Card(
             )
             Text(
                 text = item.translations.joinToString(),
-                color = cardTextColor,
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.wordCardTranslation
             )
         }

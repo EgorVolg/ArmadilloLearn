@@ -1,5 +1,6 @@
 package com.armadillolearn.feature.add_word.ui
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,11 +18,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.Alignment
@@ -36,6 +40,7 @@ import com.armadillolearn.core.ui.theme.TextDark
 import com.armadillolearn.data.repository.Suggestion
 import com.armadillolearn.feature.add_word.components.Flags
 import com.armadillolearn.feature.add_word.components.getFlagId
+import kotlinx.coroutines.flow.collect
 
 
 @Composable
@@ -58,6 +63,17 @@ fun WordInput(
 
     fun handleWordSelected(word: String) {
         onWordSelected(word)
+    }
+
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .collect { text ->
+                if (text.isNotEmpty() && text[0].isLowerCase()) {
+                    state.edit {
+                        replace(0, 1, text[0].uppercase())
+                    }
+                }
+            }
     }
 
     Column(modifier = modifier) {
@@ -134,7 +150,10 @@ fun WordInput(
                         style = MaterialTheme.typography.titleMedium
                     )
                 },
-                keyboardOptions = KeyboardOptions(imeAction = imeAction),
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = imeAction
+                ),
                 onKeyboardAction = {
                     onImeAction()
                 })
