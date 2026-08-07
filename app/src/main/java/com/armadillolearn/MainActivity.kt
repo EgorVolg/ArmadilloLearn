@@ -61,6 +61,7 @@ import com.armadillolearn.feature.add_word.components.ValidationResult
 import com.armadillolearn.feature.add_word.ui.AddWordPopUpScreen
 import com.armadillolearn.feature.home.HomeScreen
 import com.armadillolearn.feature.splash_screen.SplashScreen
+import com.armadillolearn.feature.widgets.DailyWidgetUpdateScheduler
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -70,6 +71,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         actionBar?.hide()
+        DailyWidgetUpdateScheduler.schedule(this)
         setContent {
             val isDarkSystem = isSystemInDarkTheme()
             val wordsViewModel: WordsViewModel = viewModel()

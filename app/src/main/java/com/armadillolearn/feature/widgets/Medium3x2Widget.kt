@@ -1,11 +1,10 @@
 package com.armadillolearn.feature.widgets
 
 import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
 import com.armadillolearn.R
 
-class Medium3x2WidgetReceiver : AppWidgetProvider() {
+class Medium3x2WidgetReceiver : BaseWidgetReceiver() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,

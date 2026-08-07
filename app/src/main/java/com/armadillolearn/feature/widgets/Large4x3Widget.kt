@@ -1,11 +1,10 @@
 package com.armadillolearn.feature.widgets
 
 import android.appwidget.AppWidgetManager
-import android.appwidget.AppWidgetProvider
 import android.content.Context
 import com.armadillolearn.R
 
-class Large4x3WidgetReceiver : AppWidgetProvider() {
+class Large4x3WidgetReceiver : BaseWidgetReceiver() {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -15,7 +14,7 @@ class Large4x3WidgetReceiver : AppWidgetProvider() {
             val views = WidgetContentHelper.getWidgetRemoteViews(
                 context = context,
                 layoutResId = R.layout.widget_large_4x3_layout,
-                maxWords = 10
+                maxWords = 8
             )
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
