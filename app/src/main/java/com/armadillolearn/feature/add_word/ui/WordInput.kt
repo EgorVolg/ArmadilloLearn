@@ -42,7 +42,6 @@ import com.armadillolearn.feature.add_word.components.Flags
 import com.armadillolearn.feature.add_word.components.getFlagId
 import kotlinx.coroutines.flow.collect
 
-
 @Composable
 fun WordInput(
     modifier: Modifier = Modifier,

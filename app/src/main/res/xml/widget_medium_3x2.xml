@@ -4,5 +4,4 @@
     android:minHeight="110dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_medium_3x2_layout"
-    android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />
