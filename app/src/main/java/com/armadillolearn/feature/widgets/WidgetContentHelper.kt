@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
+import android.view.View
 import android.widget.RemoteViews
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.drawable.toBitmap
@@ -73,33 +74,85 @@ object WidgetContentHelper {
         val limitedWords =
             if (wordsToShow.size > maxWords) wordsToShow.take(maxWords) else wordsToShow
 
-        val containerViews = ArrayList<RemoteViews>()
+        val rowIds = getRowIds(layoutResId)
 
-        for (word in limitedWords) {
-            val row = RemoteViews(context.packageName, R.layout.widget_word_row)
-            val wordText = word.words.firstOrNull()?.split(",")?.first()?.trim()
-                ?: word.words.getOrElse(0) { "" }
-            val translationText = word.translations.firstOrNull()?.split(",")?.first()?.trim()
-                ?: word.translations.getOrElse(0) { "" }
-            row.setTextViewText(R.id.word_text, wordText)
-            row.setTextViewText(R.id.translation_text, translationText)
-            containerViews.add(row)
-        }
-
-        if (containerViews.isEmpty()) {
-            val emptyRow = RemoteViews(context.packageName, R.layout.widget_word_row)
-            emptyRow.setTextViewText(R.id.word_text, "No words yet")
-            emptyRow.setTextViewText(R.id.translation_text, "")
-            containerViews.add(emptyRow)
-        }
-
-        views.removeAllViews(R.id.widget_content_container)
-
-        for (row in containerViews) {
-            views.addView(R.id.widget_content_container, row)
+        if (limitedWords.isEmpty()) {
+            // No words — show a placeholder in the first row
+            val (wordId, translationId) = rowIds.first()
+            views.setViewVisibility(wordId, View.VISIBLE)
+            views.setViewVisibility(translationId, View.GONE)
+            views.setTextViewText(wordId, "No words yet")
+        } else {
+            for (index in rowIds.indices) {
+                val (wordId, translationId) = rowIds[index]
+                val hasWord = index < limitedWords.size
+                views.setViewVisibility(wordId, if (hasWord) View.VISIBLE else View.GONE)
+                views.setViewVisibility(translationId, if (hasWord) View.VISIBLE else View.GONE)
+                if (hasWord) {
+                    val word = limitedWords[index]
+                    val wordText = word.words.firstOrNull()?.split(",")?.first()?.trim()
+                        ?: word.words.getOrElse(0) { "" }
+                    val translationText = word.translations.firstOrNull()?.split(",")?.first()?.trim()
+                        ?: word.translations.getOrElse(0) { "" }
+                    views.setTextViewText(wordId, wordText)
+                    views.setTextViewText(translationId, translationText)
+                }
+            }
         }
 
         return views
+    }
+
+    /**
+     * Returns the pairs of (word, translation) view ids defined statically in each
+     * widget layout. Static rows are used instead of RemoteViews.addView() because
+     * dynamically added views are not rendered reliably by the Xiaomi/MIUI/HyperOS
+     * launcher (which was showing only the widget title).
+     */
+    private fun getRowIds(layoutResId: Int): List<Pair<Int, Int>> = when (layoutResId) {
+        R.layout.widget_small_3x2_layout -> listOf(
+            R.id.word_text_1 to R.id.translation_text_1,
+            R.id.word_text_2 to R.id.translation_text_2,
+            R.id.word_text_3 to R.id.translation_text_3,
+        )
+        R.layout.widget_medium_3x2_layout -> listOf(
+            R.id.word_text_1 to R.id.translation_text_1,
+            R.id.word_text_2 to R.id.translation_text_2,
+            R.id.word_text_3 to R.id.translation_text_3,
+            R.id.word_text_4 to R.id.translation_text_4,
+            R.id.word_text_5 to R.id.translation_text_5,
+        )
+        R.layout.widget_large_4x2_layout -> listOf(
+            R.id.word_text_1 to R.id.translation_text_1,
+            R.id.word_text_2 to R.id.translation_text_2,
+            R.id.word_text_3 to R.id.translation_text_3,
+            R.id.word_text_4 to R.id.translation_text_4,
+            R.id.word_text_5 to R.id.translation_text_5,
+            R.id.word_text_6 to R.id.translation_text_6,
+        )
+        R.layout.widget_large_4x3_layout -> listOf(
+            R.id.word_text_1 to R.id.translation_text_1,
+            R.id.word_text_2 to R.id.translation_text_2,
+            R.id.word_text_3 to R.id.translation_text_3,
+            R.id.word_text_4 to R.id.translation_text_4,
+            R.id.word_text_5 to R.id.translation_text_5,
+            R.id.word_text_6 to R.id.translation_text_6,
+            R.id.word_text_7 to R.id.translation_text_7,
+            R.id.word_text_8 to R.id.translation_text_8,
+        )
+        R.layout.widget_full_4x4_layout -> listOf(
+            R.id.word_text_1 to R.id.translation_text_1,
+            R.id.word_text_2 to R.id.translation_text_2,
+            R.id.word_text_3 to R.id.translation_text_3,
+            R.id.word_text_4 to R.id.translation_text_4,
+            R.id.word_text_5 to R.id.translation_text_5,
+            R.id.word_text_6 to R.id.translation_text_6,
+            R.id.word_text_7 to R.id.translation_text_7,
+            R.id.word_text_8 to R.id.translation_text_8,
+            R.id.word_text_9 to R.id.translation_text_9,
+            R.id.word_text_10 to R.id.translation_text_10,
+        )
+        else -> emptyList()
     }
 
     fun shuffleAndUpdateAllWidgets(context: Context) {
@@ -107,8 +160,8 @@ object WidgetContentHelper {
 
         val widgetConfigs = listOf(
             Triple(Small3x2WidgetReceiver::class.java, R.layout.widget_small_3x2_layout, 1),
-            Triple(Medium3x2WidgetReceiver::class.java, R.layout.widget_medium_3x2_layout, 5),
-            Triple(Large4x2WidgetReceiver::class.java, R.layout.widget_large_4x2_layout, 8),
+            Triple(Medium3x2WidgetReceiver::class.java, R.layout.widget_medium_3x2_layout, 4),
+            Triple(Large4x2WidgetReceiver::class.java, R.layout.widget_large_4x2_layout, 6),
             Triple(Large4x3WidgetReceiver::class.java, R.layout.widget_large_4x3_layout, 8),
             Triple(Full4x4WidgetReceiver::class.java, R.layout.widget_full_4x4_layout, 10)
         )
@@ -129,8 +182,8 @@ object WidgetContentHelper {
 
         val widgetConfigs = listOf(
             Triple(Small3x2WidgetReceiver::class.java, R.layout.widget_small_3x2_layout, 1),
-            Triple(Medium3x2WidgetReceiver::class.java, R.layout.widget_medium_3x2_layout, 5),
-            Triple(Large4x2WidgetReceiver::class.java, R.layout.widget_large_4x2_layout, 8),
+            Triple(Medium3x2WidgetReceiver::class.java, R.layout.widget_medium_3x2_layout, 4),
+            Triple(Large4x2WidgetReceiver::class.java, R.layout.widget_large_4x2_layout, 6),
             Triple(Large4x3WidgetReceiver::class.java, R.layout.widget_large_4x3_layout, 8),
             Triple(Full4x4WidgetReceiver::class.java, R.layout.widget_full_4x4_layout, 10)
         )

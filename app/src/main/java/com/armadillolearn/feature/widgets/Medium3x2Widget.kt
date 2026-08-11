@@ -14,7 +14,7 @@ class Medium3x2WidgetReceiver : BaseWidgetReceiver() {
             val views = WidgetContentHelper.getWidgetRemoteViews(
                 context = context,
                 layoutResId = R.layout.widget_medium_3x2_layout,
-                maxWords = 5
+                maxWords = 4
             )
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
